@@ -127,22 +127,48 @@ PortMed/
 
 ---
 
-## 5. Quy trình làm việc với Git (Git Workflow)
+## 5. Quy trình làm việc với Git (Gitflow Workflow)
+
+Dự án áp dụng chuẩn **Gitflow Workflow** gồm 5 nhóm nhánh (`main / Master`, `develop`, `Feature`, `Release`, `Hotfix`) kết hợp gắn **Git Tag** (`v0.1`, `v0.2`, `v1.0`...) cho mỗi phiên bản phát hành trên `main`.
+
+```mermaid
+flowchart LR
+    M1(["main (v0.1)"]) --> H1["hotfix/v0.2"]
+    M1 --> M2(["main (v0.2)"])
+    H1 --> M2
+    M1 --> D1["develop"]
+    H1 --> D2["develop"]
+    D1 --> F1["feat/* (Feature)"]
+    D1 --> D2
+    F1 --> D3["develop"]
+    D2 --> D3
+    D3 --> R1["release/v1.0"]
+    R1 --> M3(["main (v1.0)"])
+    M2 --> M3
+    R1 --> D4["develop"]
+    D3 --> D4
+```
 
 ### 🌿 Cấu trúc phân nhánh
 
-| Nhánh | Mục đích sử dụng |
-| :--- | :--- |
-| `main` | Nhánh **Production / Deploy** chính thức. Chỉ nhận merge từ `develop` sau khi đã kiểm thử ổn định. Không push trực tiếp lên `main`. |
-| `develop` | Nhánh **Tích hợp chung (Integration)** của cả nhóm. Tất cả các Pull Request tính năng/tài liệu đều merge vào `develop`. |
-| `feat/khang-fullstack` | Nhánh phát triển cá nhân của **Lý Minh Khang**. |
-| `feat/tri-fe` | Nhánh phát triển cá nhân của **Phạm Hoàng Mạnh Trí**. |
-| `feat/trong-be` | Nhánh phát triển cá nhân của **Vũ Đức Trọng**. |
-| `docs/an-pm` | Nhánh cập nhật tài liệu PM (D01–D27) của **Đỗ Huy An**. |
-| `docs/lan-ba` | Nhánh cập nhật tài liệu BA, UI/UX, dữ liệu HDSD của **Lê Phước Hoàng Lân**. |
-| `feat/ai-chatbot` | Nhánh làm việc **chung cho module AI** (phối hợp giữa **Trí, An, Lân** về RAG, kịch bản an toàn và tích hợp Chatbot AI). |
+| Nhánh | Loại (Gitflow) | Mục đích & Quy tắc merge |
+| :--- | :---: | :--- |
+| `main` *(Master)* | **Main** | Nhánh **Production / Deploy** chính thức, được đánh tag phiên bản (`v0.1`, `v0.2`, `v1.0`). **Không push trực tiếp**, chỉ nhận merge từ `release/*` hoặc `hotfix/*`. |
+| `develop` | **Develop** | Nhánh **Tích hợp chung (Integration)** tách từ `main`. Nhận Pull Request từ các nhánh tính năng, và nhận ngược lại các bản vá từ `release/*` và `hotfix/*`. |
+| `feat/khang-fullstack` | **Feature** | Nhánh phát triển của **Lý Minh Khang** (tách từ `develop`, PR về `develop`). |
+| `feat/tri-fe` | **Feature** | Nhánh phát triển của **Phạm Hoàng Mạnh Trí** (tách từ `develop`, PR về `develop`). |
+| `feat/trong-be` | **Feature** | Nhánh phát triển của **Vũ Đức Trọng** (tách từ `develop`, PR về `develop`). |
+| `feat/ai-chatbot` | **Feature** | Nhánh làm việc **chung cho module AI** của **Trí, An, Lân** (tách từ `develop`, PR về `develop`). |
+| `docs/an-pm` | **Feature / Docs** | Nhánh cập nhật tài liệu PM (D01–D27) của **Đỗ Huy An** (PR về `develop`). |
+| `docs/lan-ba` | **Feature / Docs** | Nhánh cập nhật SRS, UI/UX, dữ liệu HDSD của **Lê Phước Hoàng Lân** (PR về `develop`). |
+| `release/vX.Y` | **Release** | Nhánh tạm chuẩn bị phát hành (tách từ `develop` khi hoàn thiện Sprint/MVP). Kiểm thử & fix bug nhẹ xong → **merge vào CẢ `main` (gắn tag `vX.Y`) VÀ ngược về `develop`**. |
+| `hotfix/vX.Y` | **Hotfix** | Nhánh tạm vá lỗi khẩn cấp trên Production (tách trực tiếp từ `main`). Sửa xong → **merge vào CẢ `main` (gắn tag mới) VÀ `develop`**. |
 
-### 💻 Hướng dẫn thao tác Git cơ bản cho thành viên
+> **📌 Quy tắc Merge Pull Request:** Khi merge PR trên GitHub vào `develop` hoặc `main`, luôn chọn **`Create a merge commit`** (hoặc `git merge --no-ff`) để giữ rõ lịch sử phân nhánh trên biểu đồ GitHub Network đúng chuẩn Gitflow.
+
+### 💻 Hướng dẫn thao tác Git cho thành viên
+
+#### A. Làm việc hằng ngày trên nhánh tính năng (`Feature` → `develop`)
 
 1. **Clone repository về máy:**
    ```bash
@@ -150,7 +176,7 @@ PortMed/
    cd PortMed
    ```
 
-2. **Cập nhật nhánh `develop` mới nhất và chuyển sang nhánh của bạn:**
+2. **Cập nhật `develop` mới nhất và chuyển sang nhánh của bạn:**
    ```bash
    git fetch origin
    git checkout develop
@@ -161,19 +187,60 @@ PortMed/
    git merge develop
    ```
 
-3. **Sau khi code/viết tài liệu xong, kiểm tra trạng thái, commit và push:**
+3. **Commit và push lên GitHub:**
    ```bash
    git status
    git add .
    git commit -m "feat: mô tả ngắn gọn nội dung vừa hoàn thành"
    git push origin <ten-nhanh>
    ```
-   *(Quy ước tiền tố commit gợi ý: `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`)*
+   *(Quy ước tiền tố commit: `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`)*
 
-4. **Tạo Pull Request (PR) trên GitHub:**
-   - Truy cập repository trên GitHub → chọn **Pull requests** → **New pull request**.
+4. **Tạo Pull Request (PR) vào `develop`:**
+   - Truy cập GitHub → **Pull requests** → **New pull request**.
    - Chọn **base:** `develop` ← **compare:** `<ten-nhanh>`.
-   - Viết mô tả ngắn gọn các thay đổi, gắn mã task Jira (nếu có) và nhờ Tech Lead / thành viên khác review trước khi merge.
+   - Gắn mã task Jira (nếu có), review xong chọn **Create a merge commit**.
+
+#### B. Quy trình phát hành phiên bản (`Release` → `main` & `develop` + Tag) *(Tech Lead thực hiện)*
+
+```bash
+# 1. Tách nhánh release từ develop
+git checkout develop && git pull origin develop
+git checkout -b release/v1.0
+git push -u origin release/v1.0
+
+# 2. Sau khi kiểm thử ổn định & fix bug nhẹ trên release/v1.0:
+# Merge vào main và gắn tag phiên bản
+git checkout main && git pull origin main
+git merge --no-ff release/v1.0 -m "chore(release): merge release/v1.0 into main"
+git tag -a v1.0 -m "Release v1.0 - PortMed MVP"
+git push origin main --tags
+
+# 3. Merge ngược lại về develop để đồng bộ các bản sửa lỗi từ release
+git checkout develop
+git merge --no-ff release/v1.0 -m "chore(release): sync release/v1.0 back to develop"
+git push origin develop
+```
+
+#### C. Quy trình vá lỗi khẩn cấp (`Hotfix` → `main` & `develop` + Tag) *(Tech Lead thực hiện)*
+
+```bash
+# 1. Tách nhánh hotfix từ main
+git checkout main && git pull origin main
+git checkout -b hotfix/v0.2
+
+# 2. Sau khi sửa lỗi và commit trên hotfix/v0.2:
+# Merge vào main và nâng tag phiên bản
+git checkout main
+git merge --no-ff hotfix/v0.2 -m "fix(hotfix): merge hotfix/v0.2 into main"
+git tag -a v0.2 -m "Hotfix v0.2"
+git push origin main --tags
+
+# 3. Merge hotfix vào develop để không bị mất bản vá
+git checkout develop && git pull origin develop
+git merge --no-ff hotfix/v0.2 -m "fix(hotfix): sync hotfix/v0.2 into develop"
+git push origin develop
+```
 
 ---
 
