@@ -107,6 +107,11 @@ PortMed/
 │   ├── ba-uiux/                  # Đặc tả SRS, Test Case, link thiết kế Figma
 │   └── drug-leaflets/            # Dữ liệu tờ hướng dẫn sử dụng thuốc cho RAG Chatbot AI
 │
+├── skills/                       # Bộ Skills quy trình làm việc dùng chung cho team & AI Agent
+│   ├── portmed-gitflow/SKILL.md  # Skill quy trình Gitflow chuẩn của dự án PortMed
+│   └── README.md                 # Hướng dẫn sử dụng Skills cho cả nhóm
+│
+├── .agents/skills.json           # Cấu hình tự động nạp thư mục skills/ cho Antigravity
 ├── .gitignore
 └── README.md
 ```
