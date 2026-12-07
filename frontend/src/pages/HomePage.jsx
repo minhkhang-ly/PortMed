@@ -1,121 +1,128 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Search, MapPin, CheckCircle2, FileUp, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Search } from 'lucide-react';
+import apiClient, { apiError } from '../services/api';
 
-const SAMPLE_MEDICINES = [
-  {
-    id: 1,
-    name: 'Paracetamol 500mg',
-    activeIngredient: 'Paracetamol',
-    category: 'Giảm đau, hạ sốt',
-    requiresPrescription: false,
-    branchStock: 'Còn hàng tại 3/3 chi nhánh',
-  },
-  {
-    id: 2,
-    name: 'Augmentin 1g',
-    activeIngredient: 'Amoxicillin + Clavulanic acid',
-    category: 'Kháng sinh (Thuốc kê đơn)',
-    requiresPrescription: true,
-    branchStock: 'Còn hàng tại 2/3 chi nhánh',
-  },
-  {
-    id: 3,
-    name: 'Metformin 850mg',
-    activeIngredient: 'Metformin HCl',
-    category: 'Điều trị đái tháo đường',
-    requiresPrescription: true,
-    branchStock: 'Còn hàng tại 3/3 chi nhánh',
-  },
-];
+const pageSize = 12;
+const inputClass = 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:ring-2 focus:ring-primary-600';
+const secondaryButton = 'rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50';
 
 export default function HomePage() {
-  const [keyword, setKeyword] = useState('');
+  const [params, setParams] = useSearchParams();
+  const q = params.get('q') ?? '';
+  const branchId = params.get('branchId') ?? '';
+  const offset = Number(params.get('offset')) || 0;
+  const [branches, setBranches] = useState(null);
+  const [branchError, setBranchError] = useState('');
+  const [result, setResult] = useState(null);
+  const requestKey = JSON.stringify([q, branchId, offset]);
 
-  const filtered = SAMPLE_MEDICINES.filter(
-    (item) =>
-      item.name.toLowerCase().includes(keyword.toLowerCase()) ||
-      item.activeIngredient.toLowerCase().includes(keyword.toLowerCase())
-  );
+  useEffect(() => {
+    const controller = new AbortController();
+    apiClient.get('/branches', { signal: controller.signal })
+      .then(({ data }) => setBranches(data.data))
+      .catch((error) => {
+        if (!controller.signal.aborted) setBranchError(apiError(error, 'Không tải được danh sách chi nhánh.'));
+      });
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    apiClient.get('/medicines', {
+      params: { q, branchId: branchId || undefined, limit: pageSize + 1, offset },
+      signal: controller.signal,
+    }).then(({ data }) => {
+      if (!controller.signal.aborted) setResult({ key: requestKey, rows: data.data });
+    }).catch((error) => {
+      if (!controller.signal.aborted) setResult({ key: requestKey, error: apiError(error, 'Không tải được danh mục thuốc.') });
+    });
+    return () => controller.abort();
+  }, [q, branchId, offset, requestKey]);
+
+  function search(event) {
+    event.preventDefault();
+    const values = new FormData(event.currentTarget);
+    const next = new URLSearchParams();
+    const keyword = values.get('q').trim();
+    if (keyword) next.set('q', keyword);
+    if (values.get('branchId')) next.set('branchId', values.get('branchId'));
+    setParams(next);
+  }
+
+  function turnPage(nextOffset) {
+    const next = new URLSearchParams(params);
+    if (nextOffset) next.set('offset', nextOffset);
+    else next.delete('offset');
+    setParams(next);
+  }
+
+  const current = result?.key === requestKey ? result : null;
+  const medicines = current?.rows ?? [];
+  const branchName = branches?.find((branch) => branch.id === branchId)?.name;
 
   return (
     <div className="space-y-8">
-      <section className="rounded-2xl bg-gradient-to-br from-primary-600 to-teal-700 p-8 text-white shadow-md">
-        <div className="max-w-2xl space-y-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium">
-            <Sparkles className="h-3.5 w-3.5" />
-            Tích hợp Chatbot AI tra cứu tờ hướng dẫn sử dụng
-          </span>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Tra cứu thuốc & kiểm tra tồn kho theo chi nhánh
-          </h1>
-          <p className="text-sm text-primary-50 sm:text-base">
-            Tìm nhanh thuốc theo tên thương mại hoặc hoạt chất, kiểm tra tồn kho thời gian thực tại
-            các chi nhánh nhà thuốc PortMed và đặt giữ thuốc theo đơn dễ dàng.
-          </p>
-
-          <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-3 h-5 w-5 text-slate-400" />
-              <input
-                type="text"
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-                placeholder="Nhập tên thuốc hoặc hoạt chất (VD: Paracetamol, Amoxicillin...)"
-                className="w-full rounded-xl bg-white py-2.5 pl-11 pr-4 text-sm text-slate-900 shadow-sm outline-none focus:ring-2 focus:ring-primary-100"
-              />
-            </div>
-            <Link
-              to="/reservation"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
-            >
-              <FileUp className="h-4 w-4" />
-              Tải ảnh đơn thuốc
-            </Link>
+      <section className="rounded-2xl bg-gradient-to-br from-primary-700 to-teal-800 p-6 text-white shadow-md sm:p-8">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Tra cứu thuốc và tồn kho</h1>
+        <form onSubmit={search} className="mt-5 grid items-end gap-3 sm:grid-cols-[2fr_1fr_auto]" key={JSON.stringify([q, branchId])}>
+          <label className="grid gap-1 text-sm font-medium">
+            Tên thuốc, hoạt chất hoặc nhóm thuốc
+            <input name="q" defaultValue={q} placeholder="Nhập từ khóa" maxLength={200} className={inputClass} />
+          </label>
+          <div className="grid gap-1 text-sm font-medium">
+            <label htmlFor="catalog-branch">Chi nhánh</label>
+            <select id="catalog-branch" name="branchId" defaultValue={branchId} className={inputClass}>
+              <option value="">Tất cả chi nhánh</option>
+              {branchId && !branchName && <option value={branchId}>Chi nhánh #{branchId}</option>}
+              {(branches ?? []).map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
+            </select>
           </div>
-        </div>
+          <button className="flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 font-semibold hover:bg-slate-800">
+            <Search aria-hidden="true" className="h-4 w-4" /> Tìm thuốc
+          </button>
+        </form>
+        {branchError && <p role="alert" className="mt-3 text-sm">{branchError}</p>}
       </section>
 
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-slate-900">
-            Danh mục thuốc mẫu (Placeholder)
-          </h2>
-          <span className="text-xs text-slate-500">Dữ liệu sẽ được kết nối từ GET /api/medicines</span>
-        </div>
+      <section aria-labelledby="catalog-title" className="space-y-4">
+        <h2 id="catalog-title" className="text-xl font-semibold text-slate-900">
+          {branchName ? `Danh mục tại ${branchName}` : 'Danh mục thuốc'}
+        </h2>
+        {!current && <p role="status" className="text-slate-600">Đang tải danh mục…</p>}
+        {current?.error && <p role="alert" className="text-red-700">{current.error}</p>}
+        {current?.rows?.length === 0 && <p role="status" className="text-slate-600">Không tìm thấy thuốc phù hợp.</p>}
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {filtered.map((med) => (
-            <div
-              key={med.id}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-primary-500/40"
-            >
-              <div className="space-y-2">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-semibold text-slate-900">{med.name}</h3>
-                  {med.requiresPrescription && (
-                    <span className="shrink-0 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-medium text-rose-700">
-                      Thuốc kê đơn
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-slate-500">Hoạt chất: {med.activeIngredient}</p>
-                <p className="text-xs text-slate-600">{med.category}</p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {medicines.slice(0, pageSize).map((medicine) => (
+            <article key={medicine.id} className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div>
+                <h3 className="font-semibold text-slate-900">{medicine.name}</h3>
+                <p className="mt-1 text-sm text-slate-600">Hoạt chất: {medicine.activeIngredient}</p>
+                {medicine.category && <p className="text-sm text-slate-600">{medicine.category}</p>}
               </div>
-
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-                <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  {med.branchStock}
-                </span>
-                <span className="inline-flex items-center gap-1 text-slate-500">
-                  <MapPin className="h-3.5 w-3.5" />
-                  Xem chi nhánh
-                </span>
-              </div>
-            </div>
+              {medicine.requiresPrescription && <p className="text-sm font-medium text-rose-700">Thuốc kê đơn</p>}
+              {branchId && <p className={medicine.quantityAvailable > 0 ? 'text-sm text-emerald-700' : 'text-sm text-slate-700'}>
+                {medicine.quantityAvailable > 0 ? `Còn ${medicine.quantityAvailable} ${medicine.unit}` : 'Hết hàng'}
+              </p>}
+              <Link to={`/medicines/${medicine.id}`} state={{ search: params.toString() }}
+                aria-label={`Xem chi tiết ${medicine.name}`} className="mt-auto text-sm font-semibold text-primary-700 underline">
+                Xem chi tiết và tồn kho
+              </Link>
+            </article>
           ))}
         </div>
+
+        {(offset > 0 || medicines.length > pageSize) && (
+          <nav aria-label="Trang kết quả" className="flex gap-3">
+            {offset > 0 && <button onClick={() => turnPage(Math.max(0, offset - pageSize))} className={secondaryButton}>
+              Trang trước
+            </button>}
+            {medicines.length > pageSize && <button onClick={() => turnPage(offset + pageSize)} className={secondaryButton}>
+              Trang sau
+            </button>}
+          </nav>
+        )}
       </section>
     </div>
   );
