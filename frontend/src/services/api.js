@@ -38,8 +38,8 @@ export const branchApi = {
 };
 
 export const medicineApi = {
-  search: (params) => apiClient.get('/medicines', { params }),
-  getById: (id) => apiClient.get(`/medicines/${id}`),
+  search: (params, config = {}) => apiClient.get('/medicines', { ...config, params }),
+  getById: (id, config = {}) => apiClient.get(`/medicines/${id}`, config),
 };
 
 export const reservationApi = {
