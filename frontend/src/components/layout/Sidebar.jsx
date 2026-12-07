@@ -1,67 +1,66 @@
-import { Link, NavLink } from 'react-router-dom';
-import {
-  Pill,
-  Stethoscope,
-  BarChart3,
-  ArrowLeft,
-  Package,
-} from 'lucide-react';
-import { useAuth } from '../../auth/AuthSession';
+import { NavLink } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
-const sidebarLinkClass = ({ isActive }) =>
-  `flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-    isActive
-      ? 'bg-primary-600 text-white shadow-sm'
-      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-  }`;
-
-export default function Sidebar() {
+export default function Sidebar({ isOpen, onClose }) {
   const { user } = useAuth();
+  const role = user?.role || 'pharmacist';
+
+  const pharmacistItems = [
+    { to: '/pharmacist', label: 'Duyệt đơn đặt giữ' },
+    { to: '/consultation', label: 'Tư vấn trực tuyến' },
+  ];
+
+  const managerItems = [
+    { to: '/manager', label: 'Báo cáo & Tồn kho' },
+    { to: '/pharmacist', label: 'Theo dõi đơn đặt giữ' },
+  ];
+
+  const menuItems = role === 'manager' ? managerItems : pharmacistItems;
+
   return (
-    <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
-      <div className="flex items-center gap-2.5 border-b border-slate-200 px-5 py-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white">
-          <Pill className="h-5 w-5" />
+    <>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
+          onClick={onClose}
+        />
+      )}
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-slate-200 bg-white transition-transform duration-200 lg:static lg:translate-x-0 ${
+          isOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="flex h-16 items-center gap-2.5 border-b border-slate-200 px-5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-xs font-bold text-white">
+            PM
+          </span>
+          <div>
+            <p className="text-sm font-bold text-slate-900">PortMed Nội bộ</p>
+            <p className="text-[11px] text-teal-700">
+              {role === 'manager' ? 'Quản lý chi nhánh' : 'Dược sĩ GPP'}
+            </p>
+          </div>
         </div>
-        <div>
-          <p className="font-bold text-slate-900">PortMed Portal</p>
-          <p className="text-xs text-slate-500">Quản trị & Dược sĩ</p>
-        </div>
-      </div>
 
-      <nav className="flex-1 space-y-1 p-3">
-        <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          Nghiệp vụ
-        </p>
-        {user.role === 'PHARMACIST' ? <NavLink to="/pharmacist" className={sidebarLinkClass}>
-          <Stethoscope className="h-4 w-4" />
-          Dược sĩ duyệt đơn
-        </NavLink> : <NavLink to="/manager" className={sidebarLinkClass}>
-          <BarChart3 className="h-4 w-4" />
-          Quản lý tồn kho & BC
-        </NavLink>}
-
-        <p className="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          Lối tắt khách hàng
-        </p>
-        <Link
-          to="/"
-          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100"
-        >
-          <Package className="h-4 w-4" />
-          Tra cứu thuốc
-        </Link>
-      </nav>
-
-      <div className="border-t border-slate-200 p-3">
-        <Link
-          to="/"
-          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Về trang khách hàng
-        </Link>
-      </div>
-    </aside>
+        <nav className="flex flex-col gap-1 p-3">
+          {menuItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              onClick={onClose}
+              className={({ isActive }) =>
+                `rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-teal-50 text-teal-700'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+      </aside>
+    </>
   );
 }

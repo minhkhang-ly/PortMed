@@ -1,48 +1,52 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
 import DashboardLayout from './layouts/DashboardLayout';
+import ProtectedRoute from './components/layout/ProtectedRoute';
 import HomePage from './pages/HomePage';
+import MedicineDetailPage from './pages/MedicineDetailPage';
 import ReservationPage from './pages/ReservationPage';
+import ConsultationPage from './pages/ConsultationPage';
+import LoginPage from './pages/LoginPage';
 import PharmacistDashboardPage from './pages/PharmacistDashboardPage';
 import ManagerDashboardPage from './pages/ManagerDashboardPage';
-import AccountPage from './pages/AccountPage';
-import MedicinePage from './pages/MedicinePage';
-import { AuthSession } from './auth/AuthSession';
-import RequireRole from './auth/RequireRole';
+import NotFoundPage from './pages/NotFoundPage';
 
-export default function App() {
+function App() {
   return (
     <BrowserRouter>
-      <AuthSession>
-        <Routes>
-          <Route element={<MainLayout />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/medicines/:id" element={<MedicinePage />} />
-            {['login', 'register', 'forgot-password', 'reset-password'].map((mode) =>
-              <Route key={mode} path={`/${mode}`} element={<AccountPage key={mode} mode={mode} />} />
-            )}
-            <Route element={<RequireRole />}>
-              <Route path="/change-password" element={<AccountPage mode="change-password" />} />
-            </Route>
-            <Route element={<RequireRole roles={['CUSTOMER']} />}>
-              <Route path="/reservation" element={<ReservationPage />} />
-            </Route>
-          </Route>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/medicines/:id" element={<MedicineDetailPage />} />
+          <Route path="/reservation" element={<ReservationPage />} />
+          <Route path="/consultation" element={<ConsultationPage />} />
+          <Route path="/login" element={<LoginPage />} />
+        </Route>
 
-          <Route element={<RequireRole roles={['PHARMACIST']} />}>
-            <Route element={<DashboardLayout />}>
-              <Route path="/pharmacist" element={<PharmacistDashboardPage />} />
-            </Route>
-          </Route>
-          <Route element={<RequireRole roles={['MANAGER', 'ADMIN']} />}>
-            <Route element={<DashboardLayout />}>
-              <Route path="/manager" element={<ManagerDashboardPage />} />
-            </Route>
-          </Route>
+        <Route
+          element={
+            <ProtectedRoute allowedRoles={['pharmacist', 'manager', 'admin']}>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route path="/pharmacist" element={<PharmacistDashboardPage />} />
+        </Route>
 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </AuthSession>
+        <Route
+          element={
+            <ProtectedRoute allowedRoles={['manager', 'admin']}>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route path="/manager" element={<ManagerDashboardPage />} />
+        </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
     </BrowserRouter>
   );
 }
+
+export default App;
