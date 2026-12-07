@@ -13,6 +13,15 @@ module.exports = {
     password: process.env.DB_PASS || '',
     database: process.env.DB_NAME || 'portmed_db',
   },
-  cloudStorageKey: process.env.CLOUD_STORAGE_KEY || '',
+  cloudinaryUrl: process.env.CLOUDINARY_URL || '',
   llmApiKey: process.env.LLM_API_KEY || '',
+  jwtSecret: process.env.PORTMED_JWT_SECRET || '',
+  internalApiKey: process.env.PORTMED_INTERNAL_API_KEY || '',
+  smtp: {
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT) || 587,
+    user: process.env.SMTP_USER,
+    password: process.env.SMTP_PASS,
+    from: process.env.SMTP_FROM,
+  },
 };

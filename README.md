@@ -252,8 +252,8 @@ git push origin develop
 ## 6. Hướng dẫn cài đặt & chạy dự án ở Local
 
 ### 📋 Yêu cầu môi trường
-- **Node.js** `>= 18.x` (khuyến nghị LTS hoặc mới hơn) và **npm**
-- **MySQL** `>= 8.0` (tùy chọn khi chạy thử health check, bắt buộc khi chạy API kết nối CSDL)
+- **Node.js** `>= 20` cho backend và **npm**
+- **MySQL** `>= 8.0.29` (bắt buộc cho API nghiệp vụ)
 
 ### ⚙️ Bước 1: Cấu hình và chạy Backend
 
@@ -268,7 +268,7 @@ cp .env.example .env
 # (Trên Windows PowerShell: Copy-Item .env.example .env)
 ```
 
-Mở file `backend/.env` và điền thông tin MySQL (`DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`), `CLOUD_STORAGE_KEY`, `LLM_API_KEY`.
+Mở `backend/.env` và cấu hình MySQL. Xem [hướng dẫn backend](./backend/README.md) để cấu hình JWT, Cloudinary, email và tài khoản nhân viên. Hợp đồng API có trong [OpenAPI](./backend/openapi.yaml).
 
 *(Tùy chọn khởi tạo CSDL MySQL)*: Chạy file SQL mẫu tại `backend/database/schema.sql` trong MySQL Workbench hoặc CLI:
 ```bash

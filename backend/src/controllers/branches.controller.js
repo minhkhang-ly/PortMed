@@ -1,21 +1,15 @@
-// Skeleton Controller: Danh sách chi nhánh, tồn kho theo chi nhánh & báo cáo quản lý
-const getBranches = async (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'Placeholder API danh sách chi nhánh nhà thuốc PortMed',
-    data: [],
-  });
-};
+const Branch = require('../models/branch.model');
+const { asyncRoute, httpError, id, page } = require('../http');
 
-const getBranchInventory = async (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: `Placeholder API tồn kho của chi nhánh #${req.params.id}`,
-    data: [],
-  });
-};
+const getBranches = asyncRoute(async (req, res) => {
+  res.json({ success: true, data: await Branch.findAll() });
+});
 
-module.exports = {
-  getBranches,
-  getBranchInventory,
-};
+const getBranchInventory = asyncRoute(async (req, res) => {
+  const branchId = id(req.params.id, 'branchId');
+  const [limit, offset] = page(req.query);
+  if (!await Branch.findActiveById(branchId)) throw httpError(404, 'Không tìm thấy chi nhánh.');
+  res.json({ success: true, data: await Branch.findInventory(branchId, limit, offset) });
+});
+
+module.exports = { getBranches, getBranchInventory };

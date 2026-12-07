@@ -1,5 +1,5 @@
 -- =============================================================================
--- PortMed Database Schema (MySQL 8+)
+-- PortMed Database Schema (MySQL 8.0.29+)
 -- Đề tài: QL03-W – Hệ thống tra cứu thuốc & đặt giữ thuốc theo đơn tích hợp AI
 -- =============================================================================
 
@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS medicines (
   sku VARCHAR(50) NOT NULL UNIQUE,
   name VARCHAR(200) NOT NULL,
   active_ingredient VARCHAR(255) NOT NULL,
+  category VARCHAR(120) NULL,
   dosage_form VARCHAR(100) NULL,
   strength VARCHAR(100) NULL,
   manufacturer VARCHAR(150) NULL,
@@ -83,8 +84,9 @@ CREATE TABLE IF NOT EXISTS prescriptions (
   image_url VARCHAR(500) NOT NULL,
   customer_note TEXT NULL,
   pharmacist_note TEXT NULL,
-  status ENUM('PENDING', 'APPROVED', 'REJECTED', 'READY_FOR_PICKUP', 'COMPLETED', 'CANCELLED')
+  status ENUM('PENDING', 'APPROVED', 'REJECTED', 'READY_FOR_PICKUP', 'COMPLETED', 'CANCELLED', 'EXPIRED')
     NOT NULL DEFAULT 'PENDING',
+  pickup_from DATETIME NULL,
   reserved_until DATETIME NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -109,3 +111,132 @@ CREATE TABLE IF NOT EXISTS notifications (
   CONSTRAINT fk_notifications_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   CONSTRAINT fk_notifications_prescription FOREIGN KEY (prescription_id) REFERENCES prescriptions(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  expires_at DATETIME NOT NULL,
+  INDEX idx_sessions_expiry (expires_at),
+  CONSTRAINT fk_sessions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL UNIQUE,
+  expires_at DATETIME NOT NULL,
+  CONSTRAINT fk_password_resets_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS reservation_intents (
+  token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  branch_id BIGINT UNSIGNED NOT NULL,
+  expires_at DATETIME NOT NULL,
+  INDEX idx_intent_expiry (expires_at),
+  CONSTRAINT fk_intent_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_intent_branch FOREIGN KEY (branch_id) REFERENCES branches(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS prescription_items (
+  prescription_id BIGINT UNSIGNED NOT NULL,
+  medicine_id BIGINT UNSIGNED NOT NULL,
+  quantity INT UNSIGNED NOT NULL CHECK (quantity > 0),
+  PRIMARY KEY (prescription_id, medicine_id),
+  CONSTRAINT fk_items_prescription FOREIGN KEY (prescription_id)
+    REFERENCES prescriptions(id) ON DELETE CASCADE,
+  CONSTRAINT fk_items_medicine FOREIGN KEY (medicine_id)
+    REFERENCES medicines(id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS refill_reminders (
+  prescription_id BIGINT UNSIGNED NOT NULL,
+  medicine_id BIGINT UNSIGNED NOT NULL,
+  interval_days SMALLINT UNSIGNED NOT NULL,
+  due_on DATE NOT NULL,
+  notified_at DATETIME NULL,
+  PRIMARY KEY (prescription_id, medicine_id),
+  INDEX idx_refill_due (notified_at, due_on),
+  CONSTRAINT fk_refill_item FOREIGN KEY (prescription_id, medicine_id)
+    REFERENCES prescription_items(prescription_id, medicine_id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS prescription_audit (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  prescription_id BIGINT UNSIGNED NOT NULL,
+  actor_id BIGINT UNSIGNED NULL,
+  from_status VARCHAR(24) NULL,
+  to_status VARCHAR(24) NOT NULL,
+  reason TEXT NULL,
+  inventory_changes JSON NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_prescription_audit (prescription_id, id),
+  CONSTRAINT fk_audit_prescription FOREIGN KEY (prescription_id) REFERENCES prescriptions(id),
+  CONSTRAINT fk_audit_actor FOREIGN KEY (actor_id) REFERENCES users(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS email_outbox (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  recipient VARCHAR(150) NOT NULL,
+  subject VARCHAR(200) NOT NULL,
+  message TEXT NOT NULL,
+  attempts INT UNSIGNED NOT NULL DEFAULT 0,
+  next_attempt_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  sent_at DATETIME NULL,
+  INDEX idx_email_outbox_due (sent_at, next_attempt_at)
+) ENGINE=InnoDB;
+
+CREATE TRIGGER IF NOT EXISTS protect_prescription_audit_update
+  BEFORE UPDATE ON prescription_audit FOR EACH ROW
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Prescription audit is append-only';
+
+CREATE TRIGGER IF NOT EXISTS protect_prescription_audit_delete
+  BEFORE DELETE ON prescription_audit FOR EACH ROW
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Prescription audit is append-only';
+
+-- Bổ sung cột cho CSDL từng được khởi tạo bằng khung ban đầu.
+SET @portmed_ddl = IF(
+  EXISTS(SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'medicines' AND column_name = 'category'),
+  'SELECT 1', 'ALTER TABLE medicines ADD COLUMN category VARCHAR(120) NULL AFTER active_ingredient'
+);
+PREPARE portmed_statement FROM @portmed_ddl;
+EXECUTE portmed_statement;
+DEALLOCATE PREPARE portmed_statement;
+
+SET @portmed_ddl = IF(
+  EXISTS(SELECT 1 FROM information_schema.statistics WHERE table_schema = DATABASE()
+    AND table_name = 'prescriptions' AND index_name = 'idx_prescriptions_created'),
+  'SELECT 1', 'ALTER TABLE prescriptions ADD INDEX idx_prescriptions_created (created_at, branch_id)'
+);
+PREPARE portmed_statement FROM @portmed_ddl;
+EXECUTE portmed_statement;
+DEALLOCATE PREPARE portmed_statement;
+
+SET @portmed_ddl = IF(
+  EXISTS(SELECT 1 FROM information_schema.statistics WHERE table_schema = DATABASE()
+    AND table_name = 'prescriptions' AND index_name = 'idx_prescriptions_expiry'),
+  'SELECT 1', 'ALTER TABLE prescriptions ADD INDEX idx_prescriptions_expiry (status, reserved_until)'
+);
+PREPARE portmed_statement FROM @portmed_ddl;
+EXECUTE portmed_statement;
+DEALLOCATE PREPARE portmed_statement;
+
+SET @portmed_ddl = IF(
+  EXISTS(SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'prescriptions' AND column_name = 'pickup_from'),
+  'SELECT 1', 'ALTER TABLE prescriptions ADD COLUMN pickup_from DATETIME NULL BEFORE reserved_until'
+);
+PREPARE portmed_statement FROM @portmed_ddl;
+EXECUTE portmed_statement;
+DEALLOCATE PREPARE portmed_statement;
+
+SET @portmed_ddl = IF(
+  EXISTS(SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'prescriptions' AND column_name = 'status'
+      AND column_type LIKE '%EXPIRED%'),
+  'SELECT 1',
+  'ALTER TABLE prescriptions MODIFY status ENUM(''PENDING'',''APPROVED'',''REJECTED'',''READY_FOR_PICKUP'',''COMPLETED'',''CANCELLED'',''EXPIRED'') NOT NULL DEFAULT ''PENDING'''
+);
+PREPARE portmed_statement FROM @portmed_ddl;
+EXECUTE portmed_statement;
+DEALLOCATE PREPARE portmed_statement;
