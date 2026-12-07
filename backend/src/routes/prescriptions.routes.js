@@ -1,20 +1,31 @@
 const express = require('express');
 const prescriptionsController = require('../controllers/prescriptions.controller');
 const { uploadPrescriptionImage } = require('../middlewares/upload.middleware');
+const { requireUser, allowRoles } = require('../middlewares/auth.middleware');
 
 const router = express.Router();
+const customer = allowRoles('CUSTOMER');
+const pharmacist = allowRoles('PHARMACIST');
 
-// GET /api/prescriptions
+router.use(requireUser, allowRoles('CUSTOMER', 'PHARMACIST'));
+router.use((req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
+
 router.get('/', prescriptionsController.getPrescriptions);
+router.get('/:id', prescriptionsController.getPrescription);
+router.get('/:id/image', pharmacist, prescriptionsController.getImage);
+router.get('/:id/audit', pharmacist, prescriptionsController.getAudit);
 
-// POST /api/prescriptions (tải ảnh đơn thuốc & đặt giữ)
 router.post(
   '/',
+  customer,
   uploadPrescriptionImage.single('prescriptionImage'),
   prescriptionsController.createPrescription
 );
 
-// PATCH /api/prescriptions/:id/review (dược sĩ xác nhận / từ chối đơn)
-router.patch('/:id/review', prescriptionsController.reviewPrescription);
+router.patch('/:id/review', pharmacist, prescriptionsController.reviewPrescription);
+router.patch('/:id/status', prescriptionsController.updateStatus);
 
 module.exports = router;
