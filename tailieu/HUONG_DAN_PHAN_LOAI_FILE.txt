@@ -1,0 +1,9 @@
+HƯỚNG DẪN PHÂN LOẠI THƯ MỤC (DÀNH CHO NHÓM TRƯỞNG):
+
+1. THƯ MỤC NỘP BÀI: HO_SO_NOP_ONEDRIVE\
+   -> Khi nộp lên OneDrive của thầy, CHỈ upload toàn bộ bên trong thư mục này.
+   -> Đã chia sẵn 04 chương + mục Báo cáo/Slide + mục Tài liệu kỹ thuật.
+
+2. THƯ MỤC NỘI BỘ: NOI_BO_KHONG_NOP\
+   -> KHÔNG nộp thư mục này lên OneDrive.
+   -> Chứa checklist kiểm tra, file quy trình nội bộ, file trùng lặp và bản backup cũ.
