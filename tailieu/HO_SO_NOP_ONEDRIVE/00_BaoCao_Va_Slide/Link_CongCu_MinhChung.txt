@@ -1,0 +1,21 @@
+============================================================
+THÔNG TIN ĐƯỜNG DẪN CÔNG CỤ & QUYỀN TRUY CẬP – PORTMED (QL03-W)
+============================================================
+Nhóm trưởng: Lý Minh Khang
+Email giảng viên cần chia sẻ quyền: nhtrung0911@gmail.com
+
+1. GitHub (Mã nguồn & Lịch sử đóng góp):
+   - Link: https://github.com/minhkhang-ly/PortMed
+   - Trạng thái share nhtrung0911@gmail.com: [ ] Đã thêm / Public
+
+2. Jira (Quản lý công việc & 08 Sprint):
+   - Link: <DÁN LINK JIRA VÀO ĐÂY>
+   - Trạng thái share nhtrung0911@gmail.com: [ ] Đã thêm
+
+3. Figma (Thiết kế giao diện UI/UX & Prototype):
+   - Link: <DÁN LINK FIGMA VÀO ĐÂY>
+   - Trạng thái share nhtrung0911@gmail.com: [ ] Đã thêm
+
+4. Link Demo Web App (nếu đã deploy):
+   - Link: <DÁN LINK DEMO VÀO ĐÂY>
+============================================================
