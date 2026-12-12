@@ -1,0 +1,459 @@
+openapi: 3.0.3
+info:
+  title: PortMed Backend API
+  version: 1.0.0
+  description: API nghiệp vụ PortMed cho khách hàng, dược sĩ, quản lý và dịch vụ chatbot.
+servers:
+  - url: http://localhost:5000/api
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Kiểm tra server
+      security: []
+      responses:
+        '200': { description: "Server đang chạy" }
+  /auth/register:
+    post:
+      summary: Tạo tài khoản khách hàng
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Register' }
+      responses:
+        '201': { description: "Tài khoản đã tạo" }
+        '409': { description: "Email hoặc số điện thoại đã được dùng" }
+  /auth/login:
+    post:
+      summary: Đăng nhập bằng số điện thoại
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone, password]
+              properties:
+                phone: { type: string }
+                password: { type: string, format: password }
+      responses:
+        '200': { description: "data chứa token JWT, expiresIn và user" }
+        '401': { description: "Thông tin đăng nhập sai" }
+  /auth/me:
+    get:
+      summary: Kiểm tra phiên và lấy hồ sơ cùng vai trò hiện tại
+      responses:
+        '200': { description: "data chứa id, fullName, phone, role và branchId" }
+        '401': { description: "Phiên đã hết hạn hoặc không hợp lệ" }
+  /auth/logout:
+    post:
+      summary: Thu hồi phiên hiện tại
+      responses:
+        '204': { description: "Đã đăng xuất" }
+  /auth/change-password:
+    post:
+      summary: Đổi mật khẩu và thu hồi các phiên đăng nhập
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [currentPassword, newPassword]
+              properties:
+                currentPassword: { type: string, format: password }
+                newPassword: { type: string, format: password, minLength: 8 }
+      responses:
+        '204': { description: "Đã đổi mật khẩu" }
+  /auth/forgot-password:
+    post:
+      summary: Yêu cầu mã đặt lại mật khẩu qua email
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        '202': { description: "Đã nhận yêu cầu" }
+        '503': { description: "SMTP chưa được cấu hình" }
+  /auth/reset-password:
+    post:
+      summary: Đặt lại mật khẩu bằng mã trong email
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, newPassword]
+              properties:
+                token: { type: string, minLength: 64, maxLength: 64 }
+                newPassword: { type: string, format: password, minLength: 8 }
+      responses:
+        '204': { description: "Đã đặt lại mật khẩu và thu hồi các phiên" }
+        '400': { description: "Mã đã hết hạn hoặc không hợp lệ" }
+  /medicines:
+    get:
+      summary: Tra cứu thuốc, hoạt chất, nhóm thuốc và tồn kho chi nhánh
+      security: []
+      parameters:
+        - { $ref: '#/components/parameters/Keyword' }
+        - { $ref: '#/components/parameters/Category' }
+        - { $ref: '#/components/parameters/Branch' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200':
+          description: Danh sách thuốc trong data
+          content:
+            application/json:
+              example:
+                success: true
+                data:
+                  - id: '1'
+                    sku: DEMO-A
+                    name: Thuốc demo A
+                    activeIngredient: Hoạt chất A
+                    category: Nhóm A
+                    requiresPrescription: true
+                    branchId: '1'
+                    quantityAvailable: 12
+  /medicines/{id}:
+    get:
+      summary: Chi tiết thuốc và tồn khả dụng theo từng chi nhánh
+      security: []
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+      responses:
+        '200': { description: "data gồm thông tin thuốc và mảng inventory theo chi nhánh" }
+        '404': { description: "Không tìm thấy thuốc" }
+  /branches:
+    get:
+      summary: Danh sách chi nhánh đang hoạt động
+      security: []
+      responses:
+        '200': { description: "data gồm id, code, name, address, phone và openHours" }
+  /branches/{id}/inventory:
+    get:
+      summary: Tồn kho khả dụng tại chi nhánh
+      security: []
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200': { description: "data gồm medicineId, sku, name, activeIngredient và quantityAvailable" }
+        '404': { description: "Chi nhánh không tồn tại hoặc đã ngừng hoạt động" }
+  /prescriptions:
+    get:
+      summary: Liệt kê đơn của khách hoặc đơn tại chi nhánh của dược sĩ
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/Status' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200': { description: "Danh sách đơn theo quyền" }
+    post:
+      summary: Khách gửi ảnh đơn để đặt giữ, nhận thuốc tại quầy
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [branchId, prescriptionImage]
+              properties:
+                branchId: { $ref: '#/components/schemas/Id' }
+                prescriptionImage:
+                  type: string
+                  format: binary
+                  description: Ảnh JPG, PNG hoặc WebP tối đa 5 MiB
+                customerName: { type: string, maxLength: 120, description: "Mặc định lấy từ tài khoản" }
+                customerPhone: { type: string, description: "Mặc định lấy từ tài khoản" }
+                note: { type: string, maxLength: 1000 }
+                reservationIntent: { type: string, description: "Mã khởi tạo tùy chọn từ dịch vụ chatbot" }
+      responses:
+        '201': { description: "data gồm id, reservationCode, branchId và trạng thái PENDING" }
+        '409': { description: "Mã khởi tạo hết hạn, đã dùng hoặc sai chi nhánh" }
+        '413': { description: "Ảnh vượt giới hạn" }
+        '502': { description: "Cloudinary không lưu được ảnh" }
+        '503': { description: "Thiếu cấu hình Cloudinary" }
+  /prescriptions/{id}:
+    get:
+      summary: Xem chi tiết đơn và mảng items theo quyền truy cập
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+      responses:
+        '200': { description: "Chi tiết đơn trong data" }
+        '404': { description: "Không tìm thấy đơn trong phạm vi quyền" }
+  /prescriptions/{id}/image:
+    get:
+      summary: Dược sĩ của chi nhánh lấy link ảnh có chữ ký
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+      responses:
+        '200': { description: "data gồm url và expiresIn tính bằng giây" }
+        '404': { description: "Không tìm thấy ảnh trong phạm vi quyền" }
+  /prescriptions/{id}/audit:
+    get:
+      summary: Dược sĩ của chi nhánh xem lịch sử trạng thái và biến động tồn kho
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+      responses:
+        '200': { description: "data chứa actorId, fromStatus, toStatus, reason, inventoryChanges và createdAt" }
+        '404': { description: "Không tìm thấy đơn trong phạm vi quyền" }
+  /prescriptions/{id}/review:
+    patch:
+      summary: Dược sĩ duyệt hoặc từ chối đơn
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  required: [status, items, pickupFrom, pickupUntil]
+                  properties:
+                    status: { type: string, enum: [APPROVED] }
+                    items:
+                      type: array
+                      minItems: 1
+                      maxItems: 50
+                      items: { $ref: '#/components/schemas/ReservationItem' }
+                    pickupFrom: { type: string, format: date-time, description: "Ngày giờ UTC có hậu tố Z" }
+                    pickupUntil: { type: string, format: date-time, description: "Ngày giờ UTC có hậu tố Z" }
+                    note: { type: string, maxLength: 1000 }
+                - type: object
+                  required: [status, note]
+                  properties:
+                    status: { type: string, enum: [REJECTED] }
+                    note: { type: string, minLength: 1, maxLength: 1000 }
+      responses:
+        '200': { description: "Đã cập nhật trạng thái và tồn kho" }
+        '409': { description: "Thiếu tồn kho hoặc trạng thái hiện tại không cho phép" }
+  /prescriptions/{id}/status:
+    patch:
+      summary: Chuyển sang sẵn sàng nhận, đã nhận hoặc hủy
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [READY_FOR_PICKUP, COMPLETED, CANCELLED]
+                  description: Khách hàng chỉ được hủy đơn của mình
+                originalVerified: { type: boolean, description: "Phải là true khi hoàn tất nhận thuốc" }
+                note: { type: string, maxLength: 1000 }
+      responses:
+        '200': { description: "Đã cập nhật trạng thái" }
+        '409': { description: "Không thể chuyển từ trạng thái hiện tại" }
+  /notifications:
+    get:
+      summary: Xem thông báo của người dùng đang đăng nhập
+      parameters:
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200': { description: "data gồm id, prescriptionId, title, message, isRead và sentAt" }
+  /notifications/{id}/read:
+    patch:
+      summary: Đánh dấu thông báo đã đọc
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+      responses:
+        '204': { description: "Đã cập nhật" }
+        '404': { description: "Không có thông báo trong phạm vi quyền" }
+  /reports/branches:
+    get:
+      summary: Báo cáo tồn kho và đơn đặt giữ dành cho quản lý
+      parameters:
+        - { $ref: '#/components/parameters/Branch' }
+        - name: period
+          in: query
+          schema: { type: string, enum: [day, week, month], default: day }
+        - name: date
+          in: query
+          description: Ngày địa phương tại Việt Nam làm mốc báo cáo
+          schema: { type: string, format: date }
+      responses:
+        '200': { description: "data chứa số SKU, mặt hàng sắp hết, lượng đơn và tỷ lệ hoàn thành và từ chối" }
+  /reports/branches/{id}/inventory:
+    get:
+      summary: Xem tồn khả dụng, tồn đang giữ và ngưỡng cảnh báo
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+        - name: lowStock
+          in: query
+          schema: { type: boolean, default: false }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200': { description: "Chi tiết tồn kho chi nhánh trong data" }
+  /refills:
+    get:
+      summary: Khách xem lịch nhắc mua lại của mình
+      parameters:
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200': { description: "Danh sách lịch nhắc trong data" }
+  /refills/{prescriptionId}/{medicineId}:
+    parameters:
+      - name: prescriptionId
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/Id' }
+      - name: medicineId
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/Id' }
+    put:
+      summary: Tạo hoặc cập nhật lịch nhắc cho thuốc khách đã nhận
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [intervalDays]
+              properties:
+                intervalDays: { type: integer, minimum: 2, maximum: 365 }
+                leadDays: { type: integer, minimum: 1, default: 1, description: "Nhỏ hơn intervalDays" }
+      responses:
+        '200': { description: "Lịch nhắc và ngày đến hạn trong data" }
+        '404': { description: "Không có thuốc đã nhận trong đơn của khách" }
+        '409': { description: "Đã gửi nhắc cho lần nhận thuốc này" }
+    delete:
+      summary: Hủy lịch nhắc chưa gửi
+      responses:
+        '204': { description: "Đã hủy" }
+        '404': { description: "Không tìm thấy lịch nhắc đang chờ" }
+  /internal/medicines:
+    get:
+      summary: Tool Calling tra cứu thuốc và tồn kho theo chi nhánh
+      security:
+        - internalKey: []
+      parameters:
+        - { $ref: '#/components/parameters/Keyword' }
+        - { $ref: '#/components/parameters/Category' }
+        - { $ref: '#/components/parameters/Branch' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200': { description: "Cùng cấu trúc với GET /medicines" }
+  /internal/branches/{id}/inventory:
+    get:
+      summary: Tool Calling đọc tồn khả dụng tại chi nhánh
+      security:
+        - internalKey: []
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+        - { $ref: '#/components/parameters/Limit' }
+        - { $ref: '#/components/parameters/Offset' }
+      responses:
+        '200': { description: "Cùng cấu trúc với GET /branches/{id}/inventory" }
+  /internal/reservation-intents:
+    post:
+      summary: Tool Calling khởi tạo phiên đặt giữ cho khách đã đăng nhập
+      security:
+        - internalKey: []
+          bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [branchId]
+              properties:
+                branchId: { $ref: '#/components/schemas/Id' }
+      responses:
+        '201': { description: "data gồm reservationIntent, branchId và expiresIn. Khách nộp ảnh qua POST /prescriptions." }
+  /chatbot/ask:
+    post:
+      summary: Endpoint chatbot hiện có do nhóm AI phụ trách
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question: { type: string }
+                branchId: { $ref: '#/components/schemas/Id' }
+      responses:
+        '200': { description: "data gồm answer, sources, branchId và disclaimer" }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+    internalKey: { type: apiKey, in: header, name: X-PortMed-Internal-Key }
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Id' }
+    Branch:
+      name: branchId
+      in: query
+      schema: { $ref: '#/components/schemas/Id' }
+    Keyword:
+      name: q
+      in: query
+      schema: { type: string, maxLength: 200 }
+    Category:
+      name: category
+      in: query
+      schema: { type: string, maxLength: 120 }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+    Offset:
+      name: offset
+      in: query
+      schema: { type: integer, minimum: 0, maximum: 9999999, default: 0 }
+  schemas:
+    Id:
+      type: string
+      pattern: '^[1-9][0-9]{0,19}$'
+      example: '1'
+    Register:
+      type: object
+      required: [fullName, phone, email, password]
+      properties:
+        fullName: { type: string, maxLength: 120 }
+        phone: { type: string, example: '0900000001' }
+        email: { type: string, format: email }
+        password: { type: string, format: password, minLength: 8 }
+    Status:
+      type: string
+      enum: [PENDING, APPROVED, READY_FOR_PICKUP, COMPLETED, REJECTED, CANCELLED, EXPIRED]
+    ReservationItem:
+      type: object
+      required: [medicineId, quantity]
+      properties:
+        medicineId: { $ref: '#/components/schemas/Id' }
+        quantity: { type: integer, minimum: 1, maximum: 2147483647 }
