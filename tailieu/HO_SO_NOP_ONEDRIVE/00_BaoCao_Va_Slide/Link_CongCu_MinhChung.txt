@@ -9,8 +9,8 @@ Email giảng viên cần chia sẻ quyền: nhtrung0911@gmail.com
    - Trạng thái share nhtrung0911@gmail.com: [ ] Đã thêm / Public
 
 2. Jira (Quản lý công việc & 08 Sprint):
-   - Link: <DÁN LINK JIRA VÀO ĐÂY>
-   - Trạng thái share nhtrung0911@gmail.com: [ ] Đã thêm
+   - Link: https://dohuyandmcl.atlassian.net
+   - Trạng thái share nhtrung0911@gmail.com: [x] Đã thêm
 
 3. Figma (Thiết kế giao diện UI/UX & Prototype):
    - Link: <DÁN LINK FIGMA VÀO ĐÂY>
