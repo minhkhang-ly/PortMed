@@ -48,8 +48,18 @@ export const reservationApi = {
       headers: { 'Content-Type': 'multipart/form-data' },
     }),
   getAll: (params) => apiClient.get('/prescriptions', { params }),
-  approve: (id, payload) => apiClient.patch(`/prescriptions/${id}/review`, { ...payload, action: 'APPROVE' }),
-  reject: (id, payload) => apiClient.patch(`/prescriptions/${id}/review`, { ...payload, action: 'REJECT' }),
+  getById: (id) => apiClient.get(`/prescriptions/${id}`),
+  getImage: (id) => apiClient.get(`/prescriptions/${id}/image`),
+  approve: (id, payload) =>
+    apiClient.patch(`/prescriptions/${id}/review`, { ...payload, status: 'APPROVED' }),
+  reject: (id, payload) =>
+    apiClient.patch(`/prescriptions/${id}/review`, { ...payload, status: 'REJECTED' }),
+};
+
+export const reportApi = {
+  getBranchReports: (params) => apiClient.get('/reports/branches', { params }),
+  getBranchInventory: (branchId, params) =>
+    apiClient.get(`/reports/branches/${branchId}/inventory`, { params }),
 };
 
 export const chatbotApi = {
