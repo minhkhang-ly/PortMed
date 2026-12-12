@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+
+  <!-- Navbar -->
+  <g id="Navbar">
+    <rect width="1440" height="72" fill="#FFFFFF"/>
+    <line x1="0" y1="72" x2="1440" y2="72" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="64" y="18" width="36" height="36" rx="10" fill="#0EA58A"/>
+    <rect x="79" y="26" width="6" height="20" rx="2" fill="#FFFFFF"/>
+    <rect x="72" y="33" width="20" height="6" rx="2" fill="#FFFFFF"/>
+    <text x="112" y="43" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">PortMed</text>
+    <text x="340" y="42" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#0EA58A">Tra cứu thuốc</text>
+    <text x="468" y="42" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569">Đặt giữ thuốc</text>
+    <text x="594" y="42" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569">Tư vấn trực tuyến</text>
+    <rect x="1236" y="18" width="140" height="36" rx="8" fill="#0EA58A"/>
+    <text x="1272" y="41" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Đăng nhập</text>
+  </g>
+
+  <!-- Breadcrumb -->
+  <text x="64" y="108" font-family="Inter, Arial, sans-serif" font-size="13" fill="#64748B">Trang chủ  /  Tra cứu thuốc  /  Augmentin 625mg</text>
+
+  <!-- Left: Medicine Overview + Leaflet Summary -->
+  <g id="Medicine_Overview">
+    <rect x="64" y="128" width="760" height="332" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="92" y="156" width="170" height="26" rx="13" fill="#FFE4E6"/>
+    <text x="106" y="173" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#BE123C">Rx • THUỐC KÊ ĐƠN (GPP)</text>
+    <text x="716" y="173" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#64748B">SKU: PM-RX-001</text>
+
+    <text x="92" y="214" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#0F172A">Augmentin 625mg</text>
+    <text x="92" y="242" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#0B8771">Hoạt chất: Amoxicillin 500mg + Acid clavulanic 125mg</text>
+
+    <text x="92" y="276" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">• Dạng bào chế: Viên nén bao phim    • Quy cách: Hộp 2 vỉ x 7 viên (14 viên)</text>
+    <text x="92" y="300" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">• Nhà sản xuất: GlaxoSmithKline (GSK) • Giá tham khảo: 198.000đ / Hộp</text>
+
+    <!-- GPP Rx Warning Banner -->
+    <rect x="92" y="322" width="704" height="62" rx="10" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
+    <text x="112" y="346" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#9F1239">Lưu ý chuẩn GPP đối với thuốc kê đơn (Rx):</text>
+    <text x="112" y="368" font-family="Inter, Arial, sans-serif" font-size="12" fill="#881337">Chỉ bán khi có đơn thuốc hợp lệ của bác sĩ. Vui lòng tải ảnh đơn để đặt giữ và mang đơn gốc khi đến nhận.</text>
+
+    <rect x="92" y="400" width="240" height="42" rx="10" fill="#0EA58A"/>
+    <text x="122" y="426" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Tải ảnh đơn &amp; Đặt giữ ngay</text>
+    <rect x="348" y="400" width="228" height="42" rx="10" fill="#EEFAF7" stroke="#0EA58A" stroke-width="1"/>
+    <text x="376" y="426" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#0B8771">Hỏi Chatbot AI về tờ HDSD</text>
+  </g>
+
+  <!-- Leaflet Summary Card -->
+  <g id="Drug_Leaflet_Summary">
+    <rect x="64" y="480" width="760" height="376" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="92" y="516" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Tóm tắt Tờ Hướng Dẫn Sử Dụng (Nguồn RAG)</text>
+
+    <!-- Tabs -->
+    <rect x="92" y="534" width="110" height="32" rx="8" fill="#0EA58A"/>
+    <text x="116" y="555" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Chỉ định</text>
+    <rect x="212" y="534" width="110" height="32" rx="8" fill="#F1F5F9"/>
+    <text x="234" y="555" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#475569">Liều dùng</text>
+    <rect x="332" y="534" width="132" height="32" rx="8" fill="#F1F5F9"/>
+    <text x="350" y="555" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#475569">Chống chỉ định</text>
+    <rect x="474" y="534" width="110" height="32" rx="8" fill="#F1F5F9"/>
+    <text x="498" y="555" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#475569">Bảo quản</text>
+
+    <text x="92" y="600" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Điều trị các nhiễm khuẩn do vi khuẩn nhạy cảm (theo chỉ định bác sĩ):</text>
+    <text x="108" y="630" font-family="Inter, Arial, sans-serif" font-size="13" fill="#334155">• Nhiễm khuẩn đường hô hấp trên: viêm xoang cấp, viêm tai giữa cấp, viêm amidan tái phát.</text>
+    <text x="108" y="656" font-family="Inter, Arial, sans-serif" font-size="13" fill="#334155">• Nhiễm khuẩn đường hô hấp dưới: đợt cấp viêm phế quản mạn, viêm phổi cộng đồng.</text>
+    <text x="108" y="682" font-family="Inter, Arial, sans-serif" font-size="13" fill="#334155">• Nhiễm khuẩn đường tiết niệu, nhiễm khuẩn da và mô mềm, áp xe răng nặng.</text>
+    <text x="108" y="716" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Cách dùng chung:</text>
+    <text x="234" y="716" font-family="Inter, Arial, sans-serif" font-size="13" fill="#334155">Uống nguyên viên đầu bữa ăn; không tự ý ngừng kháng sinh giữa chừng.</text>
+
+    <rect x="92" y="772" width="704" height="56" rx="10" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1"/>
+    <text x="112" y="796" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#166534">Lưu ý: Thông tin trên chỉ mang tính tham khảo từ tờ hướng dẫn sử dụng thuốc.</text>
+    <text x="112" y="815" font-family="Inter, Arial, sans-serif" font-size="12" fill="#166534">Vui lòng hỏi ý kiến dược sĩ hoặc bác sĩ trước khi sử dụng.</text>
+  </g>
+
+  <!-- Right: Branch Inventory Table -->
+  <g id="Branch_Inventory_Panel">
+    <rect x="848" y="128" width="528" height="728" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="876" y="168" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Tồn kho theo Chi nhánh PortMed</text>
+    <text x="876" y="192" font-family="Inter, Arial, sans-serif" font-size="13" fill="#64748B">Cập nhật thời gian thực từ hệ thống kho chi nhánh</text>
+
+    <!-- Branch 1 -->
+    <rect x="876" y="216" width="472" height="170" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="896" y="246" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">PortMed Quận 1 (CN-Q1)</text>
+    <rect x="1234" y="226" width="94" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="1248" y="242" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">Sắp hết (6)</text>
+    <text x="896" y="272" font-family="Inter, Arial, sans-serif" font-size="12" fill="#475569">128 Lê Lợi, P. Bến Thành, Quận 1, TP.HCM</text>
+    <text x="896" y="294" font-family="Inter, Arial, sans-serif" font-size="12" fill="#64748B">Giờ mở cửa: 07:00 - 22:00 • SĐT: 028 3822 1001</text>
+    <rect x="896" y="320" width="432" height="40" rx="8" fill="#0EA58A"/>
+    <text x="1014" y="345" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Chọn đặt giữ tại Quận 1</text>
+
+    <!-- Branch 2 -->
+    <rect x="876" y="406" width="472" height="170" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="896" y="436" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">PortMed Quận 3 (CN-Q3)</text>
+    <rect x="1224" y="416" width="104" height="24" rx="12" fill="#DCFCE7"/>
+    <text x="1238" y="432" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803D">Còn hàng (24)</text>
+    <text x="896" y="462" font-family="Inter, Arial, sans-serif" font-size="12" fill="#475569">215 Võ Văn Tần, P. 5, Quận 3, TP.HCM</text>
+    <text x="896" y="484" font-family="Inter, Arial, sans-serif" font-size="12" fill="#64748B">Giờ mở cửa: 07:00 - 22:00 • SĐT: 028 3930 2002</text>
+    <rect x="896" y="510" width="432" height="40" rx="8" fill="#0EA58A"/>
+    <text x="1014" y="535" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Chọn đặt giữ tại Quận 3</text>
+
+    <!-- Branch 3 -->
+    <rect x="876" y="596" width="472" height="170" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="896" y="626" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">PortMed Thủ Đức (CN-TD)</text>
+    <rect x="1236" y="606" width="92" height="24" rx="12" fill="#FEE2E2"/>
+    <text x="1252" y="622" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">Hết hàng (0)</text>
+    <text x="896" y="652" font-family="Inter, Arial, sans-serif" font-size="12" fill="#475569">45 Võ Văn Ngân, P. Linh Chiểu, TP. Thủ Đức</text>
+    <text x="896" y="674" font-family="Inter, Arial, sans-serif" font-size="12" fill="#64748B">Giờ mở cửa: 07:00 - 22:00 • SĐT: 028 3722 3003</text>
+    <rect x="896" y="700" width="432" height="40" rx="8" fill="#E2E8F0"/>
+    <text x="1034" y="725" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#64748B">Tạm hết hàng tại chi nhánh</text>
+  </g>
+</svg>

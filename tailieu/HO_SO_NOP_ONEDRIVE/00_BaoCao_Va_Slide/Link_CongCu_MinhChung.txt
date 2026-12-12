@@ -13,8 +13,8 @@ Email giảng viên cần chia sẻ quyền: nhtrung0911@gmail.com
    - Trạng thái share nhtrung0911@gmail.com: [x] Đã thêm
 
 3. Figma (Thiết kế giao diện UI/UX & Prototype):
-   - Link: <DÁN LINK FIGMA VÀO ĐÂY>
-   - Trạng thái share nhtrung0911@gmail.com: [ ] Đã thêm
+   - Link: https://www.figma.com/design/uSKklqEgNlw7piPaBRiQOj/PORTMED?node-id=4-2&p=f&t=H7FAhX9JyU1v11Pm-0
+   - Trạng thái share nhtrung0911@gmail.com: [x] Đã thêm
 
 4. Link Demo Web App (nếu đã deploy):
    - Link: <DÁN LINK DEMO VÀO ĐÂY>

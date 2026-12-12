@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <!-- Dimmed Home Background -->
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+  <rect width="1440" height="72" fill="#FFFFFF"/>
+  <line x1="0" y1="72" x2="1440" y2="72" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="64" y="18" width="36" height="36" rx="10" fill="#0EA58A"/>
+  <rect x="79" y="26" width="6" height="20" rx="2" fill="#FFFFFF"/>
+  <rect x="72" y="33" width="20" height="6" rx="2" fill="#FFFFFF"/>
+  <text x="112" y="43" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">PortMed</text>
+  <text x="340" y="42" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#0EA58A">Tra cứu thuốc</text>
+  <text x="468" y="42" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569">Đặt giữ thuốc</text>
+  <text x="594" y="42" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569">Tư vấn trực tuyến</text>
+
+  <!-- Left Context Info (Safety & RAG Architecture Preview) -->
+  <g id="AI_Safety_Overview_Panel">
+    <rect x="64" y="112" width="760" height="728" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="104" y="152" width="228" height="28" rx="14" fill="#EEFAF7"/>
+    <text x="120" y="170" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#0B8771">PORTMED AI • RAG + TOOL CALLING</text>
+
+    <text x="104" y="218" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#0F172A">Trợ lý Tra cứu Tờ HDSD Thuốc An Toàn</text>
+    <text x="104" y="248" font-family="Inter, Arial, sans-serif" font-size="14" fill="#475569">Hệ thống Chatbot AI tích hợp 4 lớp bảo vệ an toàn y khoa và tuân thủ chuẩn GPP:</text>
+
+    <!-- 4 Guardrail Cards -->
+    <rect x="104" y="280" width="680" height="96" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="128" y="312" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">1. Bộ lọc PII tự động trước khi gọi LLM (Pre-LLM Redaction)</text>
+    <text x="128" y="338" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">Tự động ẩn SĐT, CCCD/CMND, Email, mã thẻ BHYT trong tin nhắn &amp; log hệ thống.</text>
+    <text x="128" y="358" font-family="Inter, Arial, sans-serif" font-size="12" fill="#0B8771">Giữ nguyên hàm lượng thuốc (500mg, 625mg) và số cấp cứu 115.</text>
+
+    <rect x="104" y="394" width="680" height="96" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="128" y="426" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">2. Chỉ trả lời theo Tờ HDSD thuốc (RAG-Only)</text>
+    <text x="128" y="452" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">Truy xuất nguồn từ docs/drug-leaflets/ (Panadol Extra, Efferalgan, Oresol, Augmentin, Amlodipin).</text>
+    <text x="128" y="472" font-family="Inter, Arial, sans-serif" font-size="12" fill="#BE123C">Cấm chẩn đoán bệnh, cấm kê đơn thuốc, nhận diện cấp cứu gọi ngay 115.</text>
+
+    <rect x="104" y="508" width="680" height="96" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="128" y="540" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">3. Tool Calling qua Internal API Backend</text>
+    <text x="128" y="566" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">Tự gọi GET /internal/medicines và POST /internal/reservation-intents để kiểm tra tồn kho thực</text>
+    <text x="128" y="586" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">và hỗ trợ mở nhanh phiên đặt giữ thuốc tại chi nhánh.</text>
+
+    <rect x="104" y="622" width="680" height="106" rx="12" fill="#FEFCE8" stroke="#FDE047" stroke-width="1.5"/>
+    <text x="128" y="654" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#854D0E">4. Hậu kiểm bắt buộc khuyến cáo hỏi Dược sĩ (100% câu trả lời)</text>
+    <text x="128" y="682" font-family="Inter, Arial, sans-serif" font-size="13" fill="#713F12">"Lưu ý: Thông tin trên chỉ mang tính tham khảo từ tờ hướng dẫn sử dụng thuốc.</text>
+    <text x="128" y="704" font-family="Inter, Arial, sans-serif" font-size="13" fill="#713F12">Vui lòng hỏi ý kiến dược sĩ hoặc bác sĩ trước khi sử dụng."</text>
+  </g>
+
+  <!-- Right: Floating Chatbot Widget Panel -->
+  <g id="Chatbot_Widget_Open">
+    <rect x="864" y="100" width="512" height="760" rx="22" fill="#FFFFFF" stroke="#0EA58A" stroke-width="2"/>
+
+    <!-- Chatbot Header -->
+    <rect x="864" y="100" width="512" height="76" rx="22" fill="#0EA58A"/>
+    <rect x="864" y="148" width="512" height="28" fill="#0EA58A"/>
+    <circle cx="906" cy="138" r="20" fill="#FFFFFF" fill-opacity="0.2"/>
+    <text x="896" y="144" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">AI</text>
+    <text x="938" y="134" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Trợ lý PortMed AI (RAG HDSD)</text>
+    <text x="938" y="155" font-family="Inter, Arial, sans-serif" font-size="12" fill="#D5F2EA">● Đang hoạt động • Tự động bảo vệ PII</text>
+    <text x="1342" y="144" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">✕</text>
+
+    <!-- User Message 1 -->
+    <rect x="976" y="198" width="376" height="74" rx="14" fill="#0EA58A"/>
+    <text x="994" y="224" font-family="Inter, Arial, sans-serif" font-size="13" fill="#FFFFFF">Cho mình hỏi cách uống Augmentin 625mg và</text>
+    <text x="994" y="244" font-family="Inter, Arial, sans-serif" font-size="13" fill="#FFFFFF">chi nhánh Quận 3 còn hàng không?</text>
+    <text x="994" y="262" font-family="Inter, Arial, sans-serif" font-size="11" fill="#D5F2EA">SĐT mình [PHONE_REDACTED] (đã ẩn PII)</text>
+
+    <!-- Tool Calling Indicator -->
+    <rect x="888" y="286" width="356" height="30" rx="8" fill="#F1F5F9"/>
+    <text x="902" y="305" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#475569">⚙ Đã tra cứu RAG: augmentin-625mg.md &amp; Tồn kho CN Q3</text>
+
+    <!-- AI Response Bubble -->
+    <rect x="888" y="328" width="464" height="388" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="908" y="358" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Thông tin từ tờ HDSD Augmentin 625mg:</text>
+    <text x="908" y="384" font-family="Inter, Arial, sans-serif" font-size="13" fill="#334155">• Phân loại: Thuốc kê đơn (Rx) — Chỉ dùng khi có đơn bác sĩ.</text>
+    <text x="908" y="408" font-family="Inter, Arial, sans-serif" font-size="13" fill="#334155">• Cách dùng: Uống nguyên viên ngay đầu bữa ăn để giảm</text>
+    <text x="918" y="428" font-family="Inter, Arial, sans-serif" font-size="13" fill="#334155">khó chịu dạ dày; tuân thủ đúng liều bác sĩ kê.</text>
+    <text x="908" y="454" font-family="Inter, Arial, sans-serif" font-size="13" fill="#334155">• Chống chỉ định: Người dị ứng Penicillin / Beta-lactam.</text>
+
+    <!-- Tool Result Mini Card inside Chat -->
+    <rect x="908" y="472" width="424" height="72" rx="10" fill="#FFFFFF" stroke="#0EA58A" stroke-width="1"/>
+    <text x="924" y="496" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0B8771">Tồn kho thực tế: PortMed Quận 3 — Còn hàng (24 hộp)</text>
+    <rect x="924" y="508" width="210" height="26" rx="6" fill="#0EA58A"/>
+    <text x="944" y="525" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Mở trang tải ảnh đơn đặt giữ →</text>
+
+    <!-- PII Privacy Notice -->
+    <text x="908" y="570" font-family="Inter, Arial, sans-serif" font-size="11" fill="#64748B">🔒 Bảo mật: SĐT của bạn đã được tự động ẩn trước khi xử lý.</text>
+
+    <!-- Mandatory Disclaimer Highlight Box -->
+    <rect x="908" y="586" width="424" height="110" rx="10" fill="#FEFCE8" stroke="#FACC15" stroke-width="1.5"/>
+    <text x="924" y="610" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#854D0E">KHUYẾN CÁO BẮT BUỘC:</text>
+    <text x="924" y="632" font-family="Inter, Arial, sans-serif" font-size="12" fill="#713F12">Lưu ý: Thông tin trên chỉ mang tính tham khảo từ tờ hướng</text>
+    <text x="924" y="652" font-family="Inter, Arial, sans-serif" font-size="12" fill="#713F12">dẫn sử dụng thuốc. Vui lòng hỏi ý kiến dược sĩ hoặc bác sĩ</text>
+    <text x="924" y="672" font-family="Inter, Arial, sans-serif" font-size="12" fill="#713F12">trước khi sử dụng.</text>
+
+    <!-- Quick Suggested Prompts -->
+    <rect x="888" y="732" width="186" height="30" rx="15" fill="#EEFAF7"/>
+    <text x="904" y="751" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0B8771">Cách pha Oresol đúng?</text>
+    <rect x="1084" y="732" width="214" height="30" rx="15" fill="#EEFAF7"/>
+    <text x="1100" y="751" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0B8771">Liều dùng Panadol Extra?</text>
+
+    <!-- Input Box -->
+    <line x1="864" y1="780" x2="1376" y2="780" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="888" y="796" width="388" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="906" y="823" font-family="Inter, Arial, sans-serif" font-size="13" fill="#94A3B8">Nhập câu hỏi về thuốc hoặc tồn kho chi nhánh...</text>
+    <rect x="1286" y="796" width="66" height="44" rx="10" fill="#0EA58A"/>
+    <text x="1306" y="823" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Gửi</text>
+  </g>
+</svg>

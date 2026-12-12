@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#F1F5F9"/>
+
+  <!-- Centered Split Auth Card -->
+  <g id="Login_Card">
+    <rect x="170" y="100" width="1100" height="700" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Left Brand Panel -->
+    <rect x="170" y="100" width="490" height="700" rx="24" fill="#0B8771"/>
+    <rect x="620" y="100" width="40" height="700" fill="#0B8771"/>
+    <circle cx="240" cy="720" r="140" fill="#0EA58A" opacity="0.3"/>
+    <circle cx="580" cy="200" r="110" fill="#096C5B" opacity="0.35"/>
+
+    <rect x="224" y="164" width="48" height="48" rx="14" fill="#FFFFFF"/>
+    <rect x="244" y="175" width="8" height="26" rx="2" fill="#0EA58A"/>
+    <rect x="235" y="184" width="26" height="8" rx="2" fill="#0EA58A"/>
+    <text x="288" y="198" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">PortMed</text>
+
+    <text x="224" y="284" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">Chuỗi Nhà Thuốc</text>
+    <text x="224" y="324" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">Chuẩn GPP Thông Minh</text>
+    <text x="224" y="366" font-family="Inter, Arial, sans-serif" font-size="14" fill="#D5F2EA">Tra cứu tồn kho minh bạch theo chi nhánh, đặt giữ thuốc</text>
+    <text x="224" y="388" font-family="Inter, Arial, sans-serif" font-size="14" fill="#D5F2EA">theo đơn an toàn cùng Trợ lý AI tra cứu tờ HDSD.</text>
+
+    <!-- Feature Checklist -->
+    <rect x="224" y="440" width="380" height="236" rx="16" fill="#096C5B" fill-opacity="0.55"/>
+    <text x="248" y="482" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">✓  Tra cứu thuốc &amp; hoạt chất theo từng chi nhánh</text>
+    <text x="248" y="524" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">✓  Tải ảnh đơn thuốc bảo mật (Cloudinary Signed URL)</text>
+    <text x="248" y="566" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">✓  Dược sĩ duyệt đơn &amp; tự động giữ tồn kho</text>
+    <text x="248" y="608" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">✓  Chatbot AI (RAG) bắt buộc khuyến cáo hỏi Dược sĩ</text>
+    <text x="248" y="650" font-family="Inter, Arial, sans-serif" font-size="13" fill="#D5F2EA">Mã đề tài: QL03-W — Hệ thống PortMed</text>
+
+    <!-- Right Form Panel -->
+    <text x="720" y="196" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#0F172A">Đăng nhập hệ thống</text>
+    <text x="720" y="224" font-family="Inter, Arial, sans-serif" font-size="14" fill="#64748B">Nhập số điện thoại và mật khẩu để truy cập theo phân quyền.</text>
+
+    <text x="720" y="280" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Số điện thoại</text>
+    <rect x="720" y="292" width="480" height="48" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="740" y="321" font-family="Inter, Arial, sans-serif" font-size="14" fill="#0F172A">0909 123 456</text>
+
+    <text x="720" y="372" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Mật khẩu</text>
+    <rect x="720" y="384" width="480" height="48" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="740" y="414" font-family="Inter, Arial, sans-serif" font-size="14" fill="#0F172A">••••••••••••</text>
+
+    <text x="1084" y="458" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0EA58A">Quên mật khẩu?</text>
+
+    <rect x="720" y="484" width="480" height="50" rx="10" fill="#0EA58A"/>
+    <text x="922" y="515" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Đăng nhập</text>
+
+    <text x="844" y="566" font-family="Inter, Arial, sans-serif" font-size="13" fill="#64748B">Chưa có tài khoản khách hàng?</text>
+    <text x="1032" y="566" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0EA58A">Đăng ký ngay</text>
+
+    <!-- Role Quick Demo Switcher -->
+    <line x1="720" y1="604" x2="1200" y2="604" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="720" y="636" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">Phân quyền truy cập nhanh (Demo Prototype):</text>
+
+    <rect x="720" y="654" width="150" height="46" rx="10" fill="#EEFAF7" stroke="#0EA58A" stroke-width="1"/>
+    <text x="752" y="682" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0B8771">Khách hàng</text>
+
+    <rect x="885" y="654" width="150" height="46" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="928" y="682" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Dược sĩ</text>
+
+    <rect x="1050" y="654" width="150" height="46" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1096" y="682" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Quản lý</text>
+
+    <text x="720" y="742" font-family="Inter, Arial, sans-serif" font-size="12" fill="#94A3B8">Xác thực bằng JWT Token + RBAC (CUSTOMER / PHARMACIST / MANAGER / ADMIN)</text>
+  </g>
+</svg>
