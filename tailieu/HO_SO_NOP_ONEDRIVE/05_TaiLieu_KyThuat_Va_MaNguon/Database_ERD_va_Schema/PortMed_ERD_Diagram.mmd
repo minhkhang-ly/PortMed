@@ -1,4 +1,128 @@
 erDiagram
+    sessions {
+        CHAR_64 token_hash PK
+        BIGINT_UNSIGNED user_id FK
+        DATETIME expires_at
+    }
+    password_resets {
+        CHAR_64 token_hash PK
+        BIGINT_UNSIGNED user_id FK,UK
+        DATETIME expires_at
+    }
+    email_outbox {
+        BIGINT_UNSIGNED id PK
+        VARCHAR_150 recipient
+        VARCHAR_200 subject
+        TEXT message
+        INT_UNSIGNED attempts
+        DATETIME next_attempt_at
+        DATETIME sent_at
+    }
+    users {
+        BIGINT_UNSIGNED id PK
+        VARCHAR_120 full_name
+        VARCHAR_150 email UK
+        VARCHAR_20 phone UK
+        VARCHAR_255 password_hash
+        ENUM_CUSTOMER_ADMIN role
+        BIGINT_UNSIGNED branch_id FK
+        TINYINT_1 is_active
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    reservation_intents {
+        CHAR_64 token_hash PK
+        BIGINT_UNSIGNED user_id FK
+        BIGINT_UNSIGNED branch_id FK
+        DATETIME expires_at
+    }
+    notifications {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED user_id FK
+        BIGINT_UNSIGNED prescription_id FK
+        ENUM_IN_APP_SMS_EMAIL channel
+        VARCHAR_200 title
+        TEXT message
+        TINYINT_1 is_read
+        TIMESTAMP sent_at
+    }
+    branches {
+        BIGINT_UNSIGNED id PK
+        VARCHAR_32 code UK
+        VARCHAR_150 name
+        VARCHAR_255 address
+        VARCHAR_20 phone
+        VARCHAR_100 open_hours
+        TINYINT_1 is_active
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    prescriptions {
+        BIGINT_UNSIGNED id PK
+        VARCHAR_40 reservation_code UK
+        BIGINT_UNSIGNED customer_id FK
+        VARCHAR_120 customer_name
+        VARCHAR_20 customer_phone
+        BIGINT_UNSIGNED branch_id FK
+        BIGINT_UNSIGNED pharmacist_id FK
+        VARCHAR_500 image_url
+        TEXT customer_note
+        TEXT pharmacist_note
+        ENUM_PENDING_EXPIRED status
+        DATETIME pickup_from
+        DATETIME reserved_until
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    prescription_audit {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED prescription_id FK
+        BIGINT_UNSIGNED actor_id FK
+        VARCHAR_24 from_status
+        VARCHAR_24 to_status
+        TEXT reason
+        JSON inventory_changes
+        TIMESTAMP created_at
+    }
+    medicines {
+        BIGINT_UNSIGNED id PK
+        VARCHAR_50 sku UK
+        VARCHAR_200 name
+        VARCHAR_255 active_ingredient
+        VARCHAR_120 category
+        VARCHAR_100 dosage_form
+        VARCHAR_100 strength
+        VARCHAR_150 manufacturer
+        VARCHAR_50 unit
+        DECIMAL_12_2 price
+        TINYINT_1 requires_prescription
+        VARCHAR_500 leaflet_url
+        TEXT description
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    branch_inventory {
+        BIGINT_UNSIGNED id PK
+        BIGINT_UNSIGNED branch_id FK,UK
+        BIGINT_UNSIGNED medicine_id FK,UK
+        INT quantity_available
+        INT quantity_reserved
+        INT reorder_threshold
+        TIMESTAMP updated_at
+    }
+    prescription_items {
+        BIGINT_UNSIGNED prescription_id PK,FK
+        BIGINT_UNSIGNED medicine_id PK,FK
+        INT_UNSIGNED quantity
+    }
+    refill_reminders {
+        BIGINT_UNSIGNED prescription_id PK,FK
+        BIGINT_UNSIGNED medicine_id PK,FK
+        SMALLINT_UNSIGNED interval_days
+        DATE due_on
+        DATETIME notified_at
+    }
+
     branches ||--o{ users : "branch_id (SET NULL)"
     branches ||--o{ branch_inventory : "branch_id (CASCADE)"
     branches ||--o{ prescriptions : "branch_id (RESTRICT)"
