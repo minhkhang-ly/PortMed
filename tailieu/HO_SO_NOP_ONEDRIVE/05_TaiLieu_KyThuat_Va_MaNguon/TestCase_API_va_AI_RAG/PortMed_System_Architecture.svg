@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1280" viewBox="0 0 2200 1280" font-family="Segoe UI, Arial, sans-serif" style="display:block;">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4338CA"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <rect width="2200" height="1280" fill="#F8FAFC"/>
+
+  <!-- Header Banner -->
+  <rect x="40" y="24" width="2120" height="86" rx="14" fill="#0F172A"/>
+  <text x="72" y="62" font-size="27" font-weight="700" fill="#FFFFFF">PORTMED (QL03-W) — KIẾN TRÚC TỔNG THỂ HỆ THỐNG (FE – BE – MySQL – AI RAG)</text>
+  <text x="72" y="92" font-size="15" fill="#CBD5E1">Hệ thống tra cứu thuốc &amp; đặt giữ thuốc theo đơn cho chuỗi nhà thuốc chuẩn GPP tích hợp Trợ lý Chatbot AI</text>
+
+  <!-- LAYER 1: ACTORS / CLIENTS -->
+  <rect x="40" y="138" width="330" height="1040" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+  <rect x="40" y="138" width="330" height="48" rx="14" fill="#1D4ED8"/>
+  <rect x="40" y="170" width="330" height="16" fill="#1D4ED8"/>
+  <text x="205" y="169" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1. NGƯỜI DÙNG (ACTORS)</text>
+
+  <!-- Actor 1: Customer -->
+  <rect x="64" y="220" width="282" height="240" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="64" y="220" width="282" height="40" rx="12" fill="#2563EB"/>
+  <rect x="64" y="248" width="282" height="12" fill="#2563EB"/>
+  <text x="205" y="246" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Khách hàng (CUSTOMER)</text>
+  <text x="82" y="286" font-size="13" fill="#1E293B">• Tra cứu thuốc, hoạt chất &amp; tồn kho</text>
+  <text x="82" y="312" font-size="13" fill="#1E293B">• Tải ảnh đơn thuốc &amp; đặt giữ</text>
+  <text x="82" y="338" font-size="13" fill="#1E293B">• Theo dõi trạng thái &amp; thông báo</text>
+  <text x="82" y="364" font-size="13" fill="#1E293B">• Đăng ký nhắc mua lại dài ngày</text>
+  <text x="82" y="390" font-size="13" fill="#1E293B">• Hỏi đáp Chatbot AI (RAG HDSD)</text>
+  <rect x="82" y="410" width="246" height="32" rx="6" fill="#DBEAFE"/>
+  <text x="205" y="431" font-size="12" font-weight="600" fill="#1E40AF" text-anchor="middle">Routes: / , /medicines/:id , /reservation</text>
+
+  <!-- Actor 2: Pharmacist -->
+  <rect x="64" y="505" width="282" height="240" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="64" y="505" width="282" height="40" rx="12" fill="#0F766E"/>
+  <rect x="64" y="533" width="282" height="12" fill="#0F766E"/>
+  <text x="205" y="531" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Dược sĩ (PHARMACIST)</text>
+  <text x="82" y="571" font-size="13" fill="#1E293B">• Xem đơn PENDING tại chi nhánh</text>
+  <text x="82" y="597" font-size="13" fill="#1E293B">• Mở ảnh đơn thuốc (Signed URL 120s)</text>
+  <text x="82" y="623" font-size="13" fill="#1E293B">• Duyệt đơn + giữ tồn kho tự động</text>
+  <text x="82" y="649" font-size="13" fill="#1E293B">• Từ chối đơn kèm lý do chuyên môn</text>
+  <text x="82" y="675" font-size="13" fill="#1E293B">• Xác nhận READY / COMPLETED</text>
+  <rect x="82" y="695" width="246" height="32" rx="6" fill="#CCFBF1"/>
+  <text x="205" y="716" font-size="12" font-weight="600" fill="#115E59" text-anchor="middle">Route: /pharmacist (ProtectedRole)</text>
+
+  <!-- Actor 3: Manager -->
+  <rect x="64" y="790" width="282" height="230" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="64" y="790" width="282" height="40" rx="12" fill="#6D28D9"/>
+  <rect x="64" y="818" width="282" height="12" fill="#6D28D9"/>
+  <text x="205" y="816" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Quản lý (MANAGER / ADMIN)</text>
+  <text x="82" y="856" font-size="13" fill="#1E293B">• Báo cáo đơn theo ngày/tuần/tháng</text>
+  <text x="82" y="882" font-size="13" fill="#1E293B">• Theo dõi tỷ lệ hoàn thành / từ chối</text>
+  <text x="82" y="908" font-size="13" fill="#1E293B">• Cảnh báo tồn kho dưới ngưỡng</text>
+  <text x="82" y="934" font-size="13" fill="#1E293B">• Quản trị chi nhánh &amp; nhân sự</text>
+  <rect x="82" y="968" width="246" height="32" rx="6" fill="#EDE9FE"/>
+  <text x="205" y="989" font-size="12" font-weight="600" fill="#5B21B6" text-anchor="middle">Route: /manager (ProtectedRole)</text>
+
+  <!-- LAYER 2: FRONTEND -->
+  <rect x="430" y="138" width="430" height="1040" rx="14" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2"/>
+  <rect x="430" y="138" width="430" height="48" rx="14" fill="#0F766E"/>
+  <rect x="430" y="170" width="430" height="16" fill="#0F766E"/>
+  <text x="645" y="169" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2. FRONTEND WEB APP (React 19 + Vite)</text>
+
+  <rect x="456" y="216" width="378" height="220" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="476" y="246" font-size="15" font-weight="700" fill="#0F766E">Pages &amp; UI Components (Tailwind CSS)</text>
+  <text x="476" y="276" font-size="13" fill="#1E293B">• HomePage &amp; MedicineDetailPage (Tra cứu + Tồn kho)</text>
+  <text x="476" y="302" font-size="13" fill="#1E293B">• ReservationPage (Upload ảnh + Đặt giữ thuốc)</text>
+  <text x="476" y="328" font-size="13" fill="#1E293B">• PharmacistDashboardPage &amp; ManagerDashboardPage</text>
+  <text x="476" y="354" font-size="13" fill="#1E293B">• LoginPage, ConsultationPage, Common UI Kit</text>
+  <text x="476" y="380" font-size="13" fill="#1E293B">• ChatbotWidget (Nổi góc màn hình, kèm Disclaimer)</text>
+  <rect x="476" y="396" width="338" height="26" rx="5" fill="#CCFBF1"/>
+  <text x="645" y="413" font-size="12" font-weight="600" fill="#115E59" text-anchor="middle">Port: http://localhost:5173 (SPA + React Router)</text>
+
+  <rect x="456" y="476" width="378" height="200" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="476" y="506" font-size="15" font-weight="700" fill="#0F766E">State &amp; Access Control Layer</text>
+  <text x="476" y="536" font-size="13" fill="#1E293B">• AuthContext (JWT Bearer Token &amp; User Session)</text>
+  <text x="476" y="562" font-size="13" fill="#1E293B">• BranchContext (Chi nhánh đang chọn &amp; tồn kho)</text>
+  <text x="476" y="588" font-size="13" fill="#1E293B">• ToastContext (Thông báo trạng thái realtime)</text>
+  <text x="476" y="614" font-size="13" fill="#1E293B">• ProtectedRoute (Chặn truy cập trái vai trò)</text>
+  <text x="476" y="640" font-size="13" fill="#1E293B">• MainLayout &amp; DashboardLayout</text>
+
+  <rect x="456" y="716" width="378" height="175" rx="12" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="476" y="746" font-size="15" font-weight="700" fill="#0F766E">API Client Layer (Axios)</text>
+  <text x="476" y="776" font-size="13" fill="#1E293B">• services/api.js (Axios + Interceptor JWT)</text>
+  <text x="476" y="802" font-size="13" fill="#1E293B">• services/reservationService.js (Multipart FormData)</text>
+  <text x="476" y="828" font-size="13" fill="#1E293B">• Xử lý chuẩn hóa lỗi HTTP 400/401/403/409/413</text>
+  <rect x="476" y="848" width="338" height="28" rx="5" fill="#E0F2FE"/>
+  <text x="645" y="867" font-size="12" font-weight="600" fill="#0369A1" text-anchor="middle">REST JSON / Multipart over HTTP(S)</text>
+
+  <rect x="456" y="930" width="378" height="216" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="476" y="960" font-size="15" font-weight="700" fill="#334155">Tài liệu hợp đồng &amp; Kiểm thử</text>
+  <text x="476" y="990" font-size="13" fill="#1E293B">• OpenAPI 3.0.3 Spec (backend/openapi.yaml)</text>
+  <text x="476" y="1016" font-size="13" fill="#1E293B">• Bộ Test Case Đợt 1 (26 TC — docs/test-cases-dot-1.md)</text>
+  <text x="476" y="1042" font-size="13" fill="#1E293B">• Integration Test tự động (backend/test/portmed.test.js)</text>
+  <text x="476" y="1068" font-size="13" fill="#1E293B">• Launcher cục bộ (runportmed.bat)</text>
+  <text x="476" y="1094" font-size="13" fill="#1E293B">• Quy trình Gitflow 5 nhánh (skills/portmed-gitflow)</text>
+
+  <!-- LAYER 3: BACKEND -->
+  <rect x="940" y="138" width="540" height="1040" rx="14" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="2"/>
+  <rect x="940" y="138" width="540" height="48" rx="14" fill="#4338CA"/>
+  <rect x="940" y="170" width="540" height="16" fill="#4338CA"/>
+  <text x="1210" y="169" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3. BACKEND REST API SERVER (Node.js + Express MVC)</text>
+
+  <!-- Middleware -->
+  <rect x="966" y="216" width="488" height="142" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="986" y="245" font-size="15" font-weight="700" fill="#4338CA">Security &amp; Request Middlewares</text>
+  <text x="986" y="274" font-size="13" fill="#1E293B">• auth.middleware.js: JWT Bearer, Session DB check, RBAC (allowRoles)</text>
+  <text x="986" y="299" font-size="13" fill="#1E293B">• requireInternalKey: Xác thực header X-PortMed-Internal-Key cho AI</text>
+  <text x="986" y="324" font-size="13" fill="#1E293B">• upload.middleware.js: Multer MemoryStorage (≤ 5MB, kiểm tra Magic Bytes)</text>
+  <text x="986" y="346" font-size="12.5" fill="#475569">• error.middleware.js &amp; CORS + Cache-Control: no-store</text>
+
+  <!-- REST API Routes & Controllers -->
+  <rect x="966" y="384" width="488" height="330" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="986" y="413" font-size="15" font-weight="700" fill="#4338CA">REST API Routes &amp; Controllers (/api/*)</text>
+  <text x="986" y="443" font-size="13" fill="#1E293B">• /api/health — Kiểm tra tình trạng server</text>
+  <text x="986" y="468" font-size="13" fill="#1E293B">• /api/auth/* — Đăng ký, đăng nhập, đổi/quên mật khẩu, phiên JWT</text>
+  <text x="986" y="493" font-size="13" fill="#1E293B">• /api/branches &amp; /branches/:id/inventory — Chi nhánh &amp; tồn kho</text>
+  <text x="986" y="518" font-size="13" fill="#1E293B">• /api/medicines &amp; /medicines/:id — Tra cứu tên thuốc/hoạt chất</text>
+  <text x="986" y="543" font-size="13" fill="#1E293B">• /api/prescriptions/* — Tạo đơn, lấy ảnh ký số, duyệt/từ chối, audit</text>
+  <text x="986" y="568" font-size="13" fill="#1E293B">• /api/notifications/* — Thông báo In-App &amp; đánh dấu đã đọc</text>
+  <text x="986" y="593" font-size="13" fill="#1E293B">• /api/reports/branches/* — Báo cáo tồn kho, tỷ lệ hoàn thành/từ chối</text>
+  <text x="986" y="618" font-size="13" fill="#1E293B">• /api/refills/* — Lập lịch nhắc mua lại thuốc dùng dài ngày</text>
+  <text x="986" y="643" font-size="13" fill="#1E293B">• /api/internal/* — API nội bộ phục vụ Chatbot AI Tool Calling</text>
+  <text x="986" y="668" font-size="13" fill="#1E293B">• /api/chatbot/ask — Điểm gọi Trợ lý Chatbot AI (RAG)</text>
+  <rect x="986" y="680" width="448" height="24" rx="5" fill="#E0E7FF"/>
+  <text x="1210" y="697" font-size="12" font-weight="600" fill="#3730A3" text-anchor="middle">Port: http://localhost:5000/api (Express 4.21 + MySQL2 Pool)</text>
+
+  <!-- Business Services & Models -->
+  <rect x="966" y="740" width="488" height="215" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="986" y="769" font-size="15" font-weight="700" fill="#4338CA">Services &amp; Transactional Models</text>
+  <text x="986" y="798" font-size="13" fill="#1E293B">• prescription.model.js: Giao dịch ACID giữ/trừ/hoàn tồn kho + Audit Log</text>
+  <text x="986" y="823" font-size="13" fill="#1E293B">• medicine.model.js &amp; branch.model.js: Prepared Statements chống SQLi</text>
+  <text x="986" y="848" font-size="13" fill="#1E293B">• auth.service.js: bcryptjs hash, session revocation, password resets</text>
+  <text x="986" y="873" font-size="13" fill="#1E293B">• prescription-image.service.js: Cloudinary authenticated upload &amp; signed URL</text>
+  <text x="986" y="898" font-size="13" fill="#1E293B">• notification.service.js &amp; email.service.js: Ghi thông báo + Outbox SMTP</text>
+  <text x="986" y="923" font-size="13" fill="#1E293B">• chatbot.service.js: Cổng kết nối AI RAG + bắt buộc Disclaimer</text>
+
+  <!-- Background Maintenance Worker -->
+  <rect x="966" y="982" width="488" height="164" rx="12" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="986" y="1011" font-size="15" font-weight="700" fill="#312E81">Background Maintenance Worker (Mỗi 60 giây)</text>
+  <text x="986" y="1040" font-size="13" fill="#1E293B">• expireReservations(): Tự động hủy đơn quá hạn &amp; hoàn lại tồn kho</text>
+  <text x="986" y="1065" font-size="13" fill="#1E293B">• refill.model.sendDue(): Quét &amp; gửi thông báo nhắc mua lại đến hạn</text>
+  <text x="986" y="1090" font-size="13" fill="#1E293B">• sendPendingEmails(): Thử lại gửi email trong hàng đợi email_outbox</text>
+  <text x="986" y="1115" font-size="13" fill="#1E293B">• Dọn phiên đăng nhập / mã đặt giữ hết hạn</text>
+
+  <!-- LAYER 4: DATA, AI & CLOUD SERVICES -->
+  <rect x="1560" y="138" width="600" height="1040" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2"/>
+  <rect x="1560" y="138" width="600" height="48" rx="14" fill="#B45309"/>
+  <rect x="1560" y="170" width="600" height="16" fill="#B45309"/>
+  <text x="1860" y="169" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4. CƠ SỞ DỮ LIỆU, AI RAG &amp; DỊCH VỤ NGOÀI</text>
+
+  <!-- MySQL -->
+  <rect x="1588" y="216" width="544" height="310" rx="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="1588" y="216" width="544" height="42" rx="12" fill="#1E3A8A"/>
+  <rect x="1588" y="246" width="544" height="12" fill="#1E3A8A"/>
+  <text x="1860" y="243" font-size="15.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">MySQL 8.0+ Database (portmed_db — 13 Bảng InnoDB)</text>
+  <text x="1608" y="286" font-size="13" fill="#1E293B"><tspan font-weight="700" fill="#0F4C81">• Danh mục &amp; Kho:</tspan> branches, medicines, branch_inventory</text>
+  <text x="1608" y="314" font-size="13" fill="#1E293B"><tspan font-weight="700" fill="#0F766E">• Nghiệp vụ Đơn:</tspan> prescriptions, prescription_items, reservation_intents</text>
+  <text x="1608" y="342" font-size="13" fill="#1E293B"><tspan font-weight="700" fill="#4338CA">• Xác thực:</tspan> users, sessions, password_resets</text>
+  <text x="1608" y="370" font-size="13" fill="#1E293B"><tspan font-weight="700" fill="#9A3412">• Thông báo &amp; Nhắc:</tspan> notifications, refill_reminders, email_outbox</text>
+  <text x="1608" y="398" font-size="13" fill="#1E293B"><tspan font-weight="700" fill="#475569">• Kiểm toán:</tspan> prescription_audit (2 Trigger append-only)</text>
+  <rect x="1608" y="422" width="504" height="84" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="1624" y="446" font-size="12.5" font-weight="700" fill="#1E3A8A">Đảm bảo toàn vẹn dữ liệu:</text>
+  <text x="1624" y="468" font-size="12.5" fill="#1E293B">• Lock hàng tồn kho theo giao dịch (tránh race condition khi duyệt đơn)</text>
+  <text x="1624" y="490" font-size="12.5" fill="#1E293B">• 17 Khóa ngoại + Unique (branch_id, medicine_id) + Trigger chống sửa/xóa audit</text>
+
+  <!-- AI RAG Module -->
+  <rect x="1588" y="558" width="544" height="270" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="1588" y="558" width="544" height="42" rx="12" fill="#047857"/>
+  <rect x="1588" y="588" width="544" height="12" fill="#047857"/>
+  <text x="1860" y="585" font-size="15.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Chatbot AI — RAG Tờ HDSD &amp; Tool Calling</text>
+  <text x="1608" y="628" font-size="13" fill="#1E293B">• Kho tri thức HDSD (docs/drug-leaflets/*.md: Panadol, Augmentin,</text>
+  <text x="1620" y="650" font-size="13" fill="#1E293B">Efferalgan, Amlodipin, Oresol)</text>
+  <text x="1608" y="678" font-size="13" fill="#1E293B">• Bộ quy tắc an toàn y tế &amp; lọc PII (docs/chatbot-safety-prompt.md)</text>
+  <text x="1608" y="706" font-size="13" fill="#1E293B">• Bắt buộc chèn khuyến cáo hỏi ý kiến dược sĩ/bác sĩ ở mọi câu trả lời</text>
+  <text x="1608" y="734" font-size="13" fill="#1E293B">• Tool Calling gọi /api/internal/* bằng X-PortMed-Internal-Key:</text>
+  <text x="1620" y="758" font-size="12.5" fill="#065F46">→ Tra cứu thuốc, kiểm tra tồn kho chi nhánh, cấp mã reservationIntent</text>
+  <rect x="1608" y="776" width="504" height="34" rx="6" fill="#D1FAE5"/>
+  <text x="1860" y="798" font-size="12.5" font-weight="600" fill="#065F46" text-anchor="middle">Không tự ý chẩn đoán/kê đơn • Chỉ hỗ trợ tra cứu &amp; dẫn luồng đặt giữ</text>
+
+  <!-- Cloudinary -->
+  <rect x="1588" y="860" width="544" height="135" rx="12" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1608" y="890" font-size="15" font-weight="700" fill="#0369A1">Cloudinary Cloud Storage (Ảnh đơn thuốc)</text>
+  <text x="1608" y="918" font-size="13" fill="#1E293B">• Lưu ảnh đơn thuốc ở chế độ riêng tư (type: authenticated)</text>
+  <text x="1608" y="944" font-size="13" fill="#1E293B">• Cấp Signed URL hết hạn sau 120 giây cho Dược sĩ đúng chi nhánh</text>
+  <text x="1608" y="970" font-size="13" fill="#1E293B">• Bảo vệ dữ liệu nhạy cảm sức khỏe khách hàng (không public URL)</text>
+
+  <!-- SMTP -->
+  <rect x="1588" y="1024" width="544" height="122" rx="12" fill="#FFFFFF" stroke="#FB923C" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1608" y="1054" font-size="15" font-weight="700" fill="#C2410C">SMTP Mail Server (Nodemailer + email_outbox)</text>
+  <text x="1608" y="1082" font-size="13" fill="#1E293B">• Gửi email thông báo trạng thái đơn, giờ nhận thuốc tại quầy</text>
+  <text x="1608" y="1108" font-size="13" fill="#1E293B">• Gửi email nhắc mua lại thuốc dài ngày &amp; mã đặt lại mật khẩu</text>
+  <text x="1608" y="1132" font-size="12.5" fill="#9A3412">• Tự động retry qua bảng email_outbox khi gửi lỗi mạng</text>
+
+  <!-- CONNECTORS -->
+  <!-- Actors -> Frontend -->
+  <line x1="370" y1="340" x2="430" y2="340" stroke="#2563EB" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <line x1="370" y1="620" x2="430" y2="620" stroke="#0F766E" stroke-width="3" marker-end="url(#arrow-teal)"/>
+  <line x1="370" y1="900" x2="430" y2="900" stroke="#4338CA" stroke-width="3" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Frontend -> Backend -->
+  <line x1="860" y1="530" x2="940" y2="530" stroke="#0F766E" stroke-width="3.2" marker-end="url(#arrow-teal)" marker-start="url(#arrow-teal)"/>
+  <rect x="868" y="492" width="64" height="26" rx="5" fill="#0F766E"/>
+  <text x="900" y="510" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">REST API</text>
+
+  <!-- Backend -> MySQL -->
+  <line x1="1480" y1="370" x2="1588" y2="370" stroke="#2563EB" stroke-width="3.2" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+  <rect x="1496" y="336" width="76" height="24" rx="5" fill="#1E3A8A"/>
+  <text x="1534" y="352" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SQL / Pool</text>
+
+  <!-- Backend <-> AI RAG -->
+  <line x1="1480" y1="680" x2="1588" y2="680" stroke="#0F766E" stroke-width="3.2" marker-end="url(#arrow-teal)" marker-start="url(#arrow-teal)"/>
+  <rect x="1492" y="644" width="84" height="24" rx="5" fill="#047857"/>
+  <text x="1534" y="660" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">RAG / Tools</text>
+
+  <!-- Backend -> Cloudinary -->
+  <line x1="1480" y1="925" x2="1588" y2="925" stroke="#4338CA" stroke-width="3" marker-end="url(#arrow-indigo)"/>
+  <rect x="1494" y="891" width="80" height="24" rx="5" fill="#0369A1"/>
+  <text x="1534" y="907" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Signed URL</text>
+
+  <!-- Backend -> SMTP -->
+  <line x1="1480" y1="1085" x2="1588" y2="1085" stroke="#B45309" stroke-width="3" marker-end="url(#arrow-amber)"/>
+  <rect x="1502" y="1051" width="64" height="24" rx="5" fill="#C2410C"/>
+  <text x="1534" y="1067" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SMTP</text>
+
+  <!-- Footer -->
+  <rect x="40" y="1202" width="2120" height="52" rx="10" fill="#E2E8F0"/>
+  <text x="72" y="1234" font-size="14" fill="#334155"><tspan font-weight="700">PortMed (QL03-W) Architecture</tspan> — Thiết kế theo mô hình Client-Server 3 tầng kết hợp AI RAG &amp; Cloud Storage bảo mật ảnh đơn thuốc • Nhóm 14 (Backend: Vũ Đức Trọng)</text>
+</svg>
