@@ -6,7 +6,7 @@ Email giảng viên cần chia sẻ quyền: nhtrung0911@gmail.com
 
 1. GitHub (Mã nguồn & Lịch sử đóng góp):
    - Link: https://github.com/minhkhang-ly/PortMed
-   - Trạng thái share nhtrung0911@gmail.com: [ ] Đã thêm / Public
+   - Trạng thái share nhtrung0911@gmail.com: [x] Đã thêm / Public
 
 2. Jira (Quản lý công việc & 08 Sprint):
    - Link: https://dohuyandmcl.atlassian.net
@@ -16,6 +16,19 @@ Email giảng viên cần chia sẻ quyền: nhtrung0911@gmail.com
    - Link: https://www.figma.com/design/uSKklqEgNlw7piPaBRiQOj/PORTMED?node-id=4-2&p=f&t=H7FAhX9JyU1v11Pm-0
    - Trạng thái share nhtrung0911@gmail.com: [x] Đã thêm
 
-4. Link Demo Web App (nếu đã deploy):
-   - Link: <DÁN LINK DEMO VÀO ĐÂY>
+4. Demo Web App:
+   - Chạy thực tế trên Localhost (Frontend: http://localhost:5173 | Backend: http://localhost:5000)
+   - Video Demo đầy đủ: 01_Chuong1_GioiThieu/Video_Anh_Demo_SanPham/PortMed_QL03W_Video_Demo_SanPham.mp4
+
+5. Tài khoản đăng nhập hệ thống (ID + Password):
+   - Chế độ chuyển nhanh vai trò Demo (Mock/Demo Mode trên giao diện):
+     + Khách hàng (Customer):   SĐT: 0909000001 | Email: khachhang@portmed.vn
+     + Dược sĩ (Pharmacist):    SĐT: 0909000002 | Email: duocsi@portmed.vn
+     + Quản lý (Manager):       SĐT: 0909000003 | Email: quanly@portmed.vn
+   - Chế độ kết nối MySQL thực tế:
+     + Khách hàng: Tự đăng ký trực tiếp tại trang /login (tab Đăng ký).
+     + Tạo tài khoản Dược sĩ / Quản lý bằng CLI trong backend/:
+       npm run create-staff -- PHARMACIST 0909000002 duocsi@portmed.vn "DS. Tran Thu Ha" 1
+       npm run create-staff -- MANAGER 0909000003 quanly@portmed.vn "QL. Le Hoang Nam" 1
+       (Mật khẩu đặt qua biến môi trường PORTMED_STAFF_PASSWORD, VD: PortMed@2026)
 ============================================================
