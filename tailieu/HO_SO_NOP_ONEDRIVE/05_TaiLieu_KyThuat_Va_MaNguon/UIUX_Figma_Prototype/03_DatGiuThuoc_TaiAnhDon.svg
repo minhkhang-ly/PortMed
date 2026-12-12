@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+
+  <!-- Navbar -->
+  <g id="Navbar">
+    <rect width="1440" height="72" fill="#FFFFFF"/>
+    <line x1="0" y1="72" x2="1440" y2="72" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="64" y="18" width="36" height="36" rx="10" fill="#0EA58A"/>
+    <rect x="79" y="26" width="6" height="20" rx="2" fill="#FFFFFF"/>
+    <rect x="72" y="33" width="20" height="6" rx="2" fill="#FFFFFF"/>
+    <text x="112" y="43" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#0F172A">PortMed</text>
+    <text x="340" y="42" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569">Tra cứu thuốc</text>
+    <text x="468" y="42" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#0EA58A">Đặt giữ thuốc</text>
+    <rect x="468" y="68" width="96" height="4" rx="2" fill="#0EA58A"/>
+    <text x="594" y="42" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569">Tư vấn trực tuyến</text>
+    <rect x="1186" y="18" width="190" height="36" rx="18" fill="#EEFAF7"/>
+    <text x="1208" y="41" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0B8771">Khách: Nguyễn Minh An</text>
+  </g>
+
+  <!-- Page Header -->
+  <text x="64" y="116" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#0F172A">Tải ảnh đơn thuốc &amp; Đặt giữ thuốc tại chi nhánh</text>
+  <text x="64" y="140" font-family="Inter, Arial, sans-serif" font-size="14" fill="#64748B">Dược sĩ PortMed sẽ kiểm duyệt đơn thuốc, giữ sẵn tồn kho và thông báo thời gian đến nhận trực tiếp tại quầy.</text>
+
+  <!-- Left Column: Upload & Reservation Form -->
+  <g id="Reservation_Form">
+    <rect x="64" y="164" width="760" height="692" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="96" y="204" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">1. Thông tin khách hàng &amp; Chi nhánh nhận thuốc</text>
+
+    <!-- Full Name & Phone -->
+    <text x="96" y="238" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Họ và tên *</text>
+    <rect x="96" y="248" width="336" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="112" y="274" font-family="Inter, Arial, sans-serif" font-size="14" fill="#0F172A">Nguyễn Minh An</text>
+
+    <text x="456" y="238" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Số điện thoại liên hệ *</text>
+    <rect x="456" y="248" width="336" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="472" y="274" font-family="Inter, Arial, sans-serif" font-size="14" fill="#0F172A">0909 123 456</text>
+
+    <!-- Branch Select -->
+    <text x="96" y="318" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Chọn chi nhánh nhận thuốc *</text>
+    <rect x="96" y="328" width="696" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="112" y="354" font-family="Inter, Arial, sans-serif" font-size="14" fill="#0F172A">PortMed Quận 3 — 215 Võ Văn Tần, P. 5, Quận 3 (07:00 - 22:00)  ▾</text>
+
+    <!-- Upload Prescription Image -->
+    <text x="96" y="404" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">2. Tải ảnh đơn thuốc của bác sĩ *</text>
+    <rect x="96" y="420" width="696" height="196" rx="12" fill="#EEFAF7" stroke="#0EA58A" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+    <!-- Preview thumbnail box -->
+    <rect x="120" y="444" width="140" height="148" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="136" y="462" width="108" height="14" rx="3" fill="#0EA58A" opacity="0.25"/>
+    <rect x="136" y="486" width="90" height="8" rx="2" fill="#CBD5E1"/>
+    <rect x="136" y="504" width="100" height="8" rx="2" fill="#CBD5E1"/>
+    <rect x="136" y="522" width="84" height="8" rx="2" fill="#CBD5E1"/>
+    <text x="150" y="566" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0B8771">don-thuoc.jpg</text>
+
+    <text x="288" y="478" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Đã chọn: don-thuoc-bs-hung.jpg (1.4 MB)</text>
+    <text x="288" y="504" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">• Định dạng hỗ trợ: JPG, PNG, WEBP — Dung lượng tối đa 5 MB</text>
+    <text x="288" y="526" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">• Ảnh được lưu trữ bảo mật riêng tư (Cloudinary Signed URL)</text>
+    <rect x="288" y="548" width="128" height="34" rx="8" fill="#FFFFFF" stroke="#0EA58A" stroke-width="1"/>
+    <text x="314" y="570" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0B8771">Đổi ảnh khác</text>
+
+    <!-- Note -->
+    <text x="96" y="646" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Ghi chú cho Dược sĩ (tùy chọn)</text>
+    <rect x="96" y="656" width="696" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="112" y="684" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">Em sẽ ghé lấy thuốc khoảng 18h30 tối nay, nhờ dược sĩ kiểm tra giúp Augmentin 625mg.</text>
+
+    <!-- Submit Button -->
+    <rect x="96" y="758" width="696" height="48" rx="10" fill="#0EA58A"/>
+    <text x="348" y="788" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Gửi yêu cầu đặt giữ thuốc</text>
+    <text x="96" y="832" font-family="Inter, Arial, sans-serif" font-size="12" fill="#64748B">Bằng việc gửi yêu cầu, bạn xác nhận sẽ mang theo đơn thuốc giấy gốc của bác sĩ khi đến nhận thuốc kê đơn (GPP).</text>
+  </g>
+
+  <!-- Right Column: My Reservations & Status Stepper -->
+  <g id="My_Reservations">
+    <rect x="848" y="164" width="528" height="692" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="876" y="204" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Đơn đặt giữ của tôi (2)</text>
+
+    <!-- Order 1: READY_FOR_PICKUP -->
+    <rect x="876" y="226" width="472" height="270" rx="12" fill="#F8FAFC" stroke="#0EA58A" stroke-width="1.5"/>
+    <text x="896" y="256" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Mã đơn: PM-2026-0142</text>
+    <rect x="1186" y="236" width="142" height="24" rx="12" fill="#DCFCE7"/>
+    <text x="1202" y="252" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803D">Sẵn sàng nhận thuốc</text>
+    <text x="896" y="282" font-family="Inter, Arial, sans-serif" font-size="12" fill="#475569">Chi nhánh: PortMed Quận 3 • Giữ đến: 21:00 hôm nay</text>
+    <text x="896" y="304" font-family="Inter, Arial, sans-serif" font-size="12" fill="#334155">Thuốc đã giữ: Augmentin 625mg (x1 hộp), Oresol (x1 hộp)</text>
+
+    <!-- Stepper -->
+    <line x1="916" y1="348" x2="1296" y2="348" stroke="#CBD5E1" stroke-width="3"/>
+    <line x1="916" y1="348" x2="1180" y2="348" stroke="#0EA58A" stroke-width="3"/>
+    <circle cx="916" cy="348" r="10" fill="#0EA58A"/>
+    <circle cx="1044" cy="348" r="10" fill="#0EA58A"/>
+    <circle cx="1172" cy="348" r="10" fill="#0EA58A"/>
+    <circle cx="1300" cy="348" r="10" fill="#CBD5E1"/>
+    <text x="892" y="376" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0B8771">Chờ duyệt</text>
+    <text x="1020" y="376" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#0B8771">Đã duyệt</text>
+    <text x="1136" y="376" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#0B8771">Sẵn sàng nhận</text>
+    <text x="1276" y="376" font-family="Inter, Arial, sans-serif" font-size="11" fill="#64748B">Hoàn tất</text>
+
+    <rect x="896" y="398" width="432" height="36" rx="8" fill="#EEFAF7"/>
+    <text x="912" y="421" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B8771">Ghi chú DS: Đã soạn sẵn tại quầy số 2, vui lòng mang đơn gốc.</text>
+
+    <rect x="896" y="446" width="148" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="928" y="468" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">Hủy đơn giữ</text>
+
+    <!-- Order 2: PENDING -->
+    <rect x="876" y="516" width="472" height="162" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="896" y="546" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Mã đơn: PM-2026-0145</text>
+    <rect x="1220" y="526" width="108" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="1244" y="542" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">Chờ duyệt</text>
+    <text x="896" y="574" font-family="Inter, Arial, sans-serif" font-size="12" fill="#475569">Chi nhánh: PortMed Quận 1 • Gửi lúc: 17:45 hôm nay</text>
+    <text x="896" y="598" font-family="Inter, Arial, sans-serif" font-size="12" fill="#64748B">Đang chờ Dược sĩ chi nhánh kiểm tra ảnh đơn &amp; tồn kho...</text>
+    <rect x="896" y="622" width="148" height="34" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="928" y="644" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">Hủy đơn giữ</text>
+
+    <!-- Refill Reminder Box -->
+    <rect x="876" y="702" width="472" height="128" rx="12" fill="#EEFAF7" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="896" y="732" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#0B8771">Nhắc mua lại thuốc dài ngày (Refill Reminder)</text>
+    <text x="896" y="758" font-family="Inter, Arial, sans-serif" font-size="12" fill="#334155">• Amlodipin 5mg — Chu kỳ 30 ngày • Đến hạn: 15/12/2026</text>
+    <rect x="896" y="776" width="196" height="34" rx="8" fill="#0EA58A"/>
+    <text x="924" y="798" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Cài đặt lịch nhắc mua lại</text>
+  </g>
+</svg>

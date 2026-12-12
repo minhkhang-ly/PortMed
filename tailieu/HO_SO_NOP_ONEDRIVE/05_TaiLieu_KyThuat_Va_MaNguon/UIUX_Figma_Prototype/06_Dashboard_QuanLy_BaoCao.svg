@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+
+  <!-- Left Sidebar -->
+  <g id="Sidebar">
+    <rect width="248" height="900" fill="#0F172A"/>
+    <rect x="24" y="24" width="36" height="36" rx="10" fill="#0EA58A"/>
+    <rect x="39" y="32" width="6" height="20" rx="2" fill="#FFFFFF"/>
+    <rect x="32" y="39" width="20" height="6" rx="2" fill="#FFFFFF"/>
+    <text x="72" y="48" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">PortMed</text>
+    <text x="24" y="88" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">PHÂN HỆ QUẢN LÝ CHUỖI</text>
+
+    <rect x="16" y="108" width="216" height="44" rx="10" fill="#0EA58A"/>
+    <text x="36" y="135" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Báo cáo &amp; Tồn kho</text>
+
+    <text x="36" y="186" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#CBD5E1">Quản lý chi nhánh</text>
+    <text x="36" y="232" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#CBD5E1">Cảnh báo sắp hết hàng</text>
+    <text x="36" y="278" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#CBD5E1">Giám sát duyệt đơn</text>
+
+    <rect x="16" y="810" width="216" height="66" rx="12" fill="#1E293B"/>
+    <text x="32" y="838" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Lê Quốc Bảo</text>
+    <text x="32" y="858" font-family="Inter, Arial, sans-serif" font-size="11" fill="#94A3B8">MANAGER • Toàn chuỗi</text>
+  </g>
+
+  <!-- Topbar -->
+  <g id="Topbar">
+    <rect x="248" y="0" width="1192" height="72" fill="#FFFFFF"/>
+    <line x1="248" y1="72" x2="1440" y2="72" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="280" y="43" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A">Dashboard Quản lý — Tồn kho &amp; Hiệu suất đơn đặt giữ</text>
+
+    <!-- Period Switcher -->
+    <rect x="1032" y="18" width="186" height="36" rx="8" fill="#F1F5F9"/>
+    <rect x="1036" y="22" width="58" height="28" rx="6" fill="#0EA58A"/>
+    <text x="1049" y="40" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Tuần</text>
+    <text x="1108" y="40" font-family="Inter, Arial, sans-serif" font-size="12" fill="#475569">Ngày</text>
+    <text x="1162" y="40" font-family="Inter, Arial, sans-serif" font-size="12" fill="#475569">Tháng</text>
+
+    <rect x="1232" y="18" width="176" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1248" y="41" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Tất cả 3 chi nhánh ▾</text>
+  </g>
+
+  <!-- 4 KPI Cards -->
+  <g id="Manager_KPIs">
+    <rect x="280" y="96" width="268" height="106" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="304" y="126" font-family="Inter, Arial, sans-serif" font-size="13" fill="#64748B">Tổng SKU đang quản lý</text>
+    <text x="304" y="168" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#0F172A">128</text>
+    <text x="372" y="168" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#0EA58A">3 chi nhánh</text>
+
+    <rect x="568" y="96" width="268" height="106" rx="14" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.5"/>
+    <text x="592" y="126" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#BE123C">Cảnh báo sắp hết (Low Stock)</text>
+    <text x="592" y="168" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#BE123C">07</text>
+    <text x="644" y="168" font-family="Inter, Arial, sans-serif" font-size="12" fill="#9F1239">dưới ngưỡng nhập</text>
+
+    <rect x="856" y="96" width="268" height="106" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="880" y="126" font-family="Inter, Arial, sans-serif" font-size="13" fill="#64748B">Tổng đơn đặt giữ tuần này</text>
+    <text x="880" y="168" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#0EA58A">184</text>
+    <text x="948" y="168" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#15803D">+18% tuần trước</text>
+
+    <rect x="1144" y="96" width="264" height="106" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="1168" y="126" font-family="Inter, Arial, sans-serif" font-size="13" fill="#64748B">Tỷ lệ hoàn thành đơn</text>
+    <text x="1168" y="168" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#15803D">89.6%</text>
+    <text x="1272" y="168" font-family="Inter, Arial, sans-serif" font-size="12" fill="#64748B">Từ chối: 4.3%</text>
+  </g>
+
+  <!-- Chart Panel: Reservations by Branch -->
+  <g id="Branch_Chart">
+    <rect x="280" y="224" width="548" height="316" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="304" y="260" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Đơn đặt giữ &amp; Hoàn thành theo Chi nhánh</text>
+
+    <!-- Legend -->
+    <rect x="304" y="276" width="12" height="12" rx="3" fill="#0EA58A"/>
+    <text x="322" y="286" font-family="Inter, Arial, sans-serif" font-size="12" fill="#475569">Hoàn thành</text>
+    <rect x="410" y="276" width="12" height="12" rx="3" fill="#94A3B8"/>
+    <text x="428" y="286" font-family="Inter, Arial, sans-serif" font-size="12" fill="#475569">Tổng đơn</text>
+
+    <!-- Grid lines -->
+    <line x1="330" y1="320" x2="796" y2="320" stroke="#F1F5F9" stroke-width="1"/>
+    <line x1="330" y1="370" x2="796" y2="370" stroke="#F1F5F9" stroke-width="1"/>
+    <line x1="330" y1="420" x2="796" y2="420" stroke="#F1F5F9" stroke-width="1"/>
+    <line x1="330" y1="470" x2="796" y2="470" stroke="#CBD5E1" stroke-width="1"/>
+
+    <!-- Bars Branch Q1 -->
+    <rect x="376" y="330" width="44" height="140" rx="6" fill="#CBD5E1"/>
+    <rect x="426" y="346" width="44" height="124" rx="6" fill="#0EA58A"/>
+    <text x="382" y="496" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">PortMed Q1</text>
+
+    <!-- Bars Branch Q3 -->
+    <rect x="526" y="314" width="44" height="156" rx="6" fill="#CBD5E1"/>
+    <rect x="576" y="328" width="44" height="142" rx="6" fill="#0EA58A"/>
+    <text x="532" y="496" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">PortMed Q3</text>
+
+    <!-- Bars Branch Thu Duc -->
+    <rect x="676" y="362" width="44" height="108" rx="6" fill="#CBD5E1"/>
+    <rect x="726" y="378" width="44" height="92" rx="6" fill="#0EA58A"/>
+    <text x="674" y="496" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">PortMed TĐ</text>
+  </g>
+
+  <!-- Right Panel: Order Status Breakdown -->
+  <g id="Order_Breakdown">
+    <rect x="848" y="224" width="560" height="316" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="876" y="260" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Phân bổ trạng thái đơn đặt giữ</text>
+
+    <text x="876" y="308" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Hoàn tất giao thuốc (COMPLETED) — 165 đơn</text>
+    <rect x="876" y="318" width="504" height="14" rx="7" fill="#F1F5F9"/>
+    <rect x="876" y="318" width="450" height="14" rx="7" fill="#10B981"/>
+
+    <text x="876" y="366" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Đang chờ / Đang giữ kho (PENDING / APPROVED) — 11 đơn</text>
+    <rect x="876" y="376" width="504" height="14" rx="7" fill="#F1F5F9"/>
+    <rect x="876" y="376" width="84" height="14" rx="7" fill="#F59E0B"/>
+
+    <text x="876" y="424" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Từ chối (REJECTED — sai đơn / hết hàng) — 5 đơn</text>
+    <rect x="876" y="434" width="504" height="14" rx="7" fill="#F1F5F9"/>
+    <rect x="876" y="434" width="46" height="14" rx="7" fill="#EF4444"/>
+
+    <text x="876" y="482" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">Hủy / Quá hạn giữ (CANCELLED / EXPIRED) — 3 đơn</text>
+    <rect x="876" y="492" width="504" height="14" rx="7" fill="#F1F5F9"/>
+    <rect x="876" y="492" width="30" height="14" rx="7" fill="#64748B"/>
+  </g>
+
+  <!-- Bottom Full-Width Table: Low Stock Alert -->
+  <g id="Low_Stock_Table">
+    <rect x="280" y="562" width="1128" height="306" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="304" y="600" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Cảnh báo tồn kho sắp hết / hết hàng (lowStock = true)</text>
+
+    <!-- Table Header -->
+    <rect x="304" y="620" width="1080" height="38" rx="8" fill="#F1F5F9"/>
+    <text x="320" y="644" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569">CHI NHÁNH</text>
+    <text x="500" y="644" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569">TÊN THUỐC / SKU</text>
+    <text x="820" y="644" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569">TỒN KHẢ DỤNG</text>
+    <text x="960" y="644" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569">ĐANG GIỮ</text>
+    <text x="1080" y="644" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569">NGƯỠNG CẢNH BÁO</text>
+    <text x="1250" y="644" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569">TRẠNG THÁI</text>
+
+    <!-- Row 1 -->
+    <text x="320" y="692" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">PortMed Thủ Đức</text>
+    <text x="500" y="692" font-family="Inter, Arial, sans-serif" font-size="13" fill="#0F172A">Augmentin 625mg (PM-RX-001)</text>
+    <text x="854" y="692" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#B91C1C">0</text>
+    <text x="984" y="692" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">2</text>
+    <text x="1126" y="692" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">10</text>
+    <rect x="1244" y="674" width="110" height="24" rx="12" fill="#FEE2E2"/>
+    <text x="1266" y="690" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">Hết hàng</text>
+    <line x1="304" y1="712" x2="1384" y2="712" stroke="#F1F5F9" stroke-width="1"/>
+
+    <!-- Row 2 -->
+    <text x="320" y="748" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">PortMed Quận 1</text>
+    <text x="500" y="748" font-family="Inter, Arial, sans-serif" font-size="13" fill="#0F172A">Augmentin 625mg (PM-RX-001)</text>
+    <text x="854" y="748" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#B45309">6</text>
+    <text x="984" y="748" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">4</text>
+    <text x="1126" y="748" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">10</text>
+    <rect x="1244" y="730" width="110" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="1262" y="746" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">Sắp hết</text>
+    <line x1="304" y1="768" x2="1384" y2="768" stroke="#F1F5F9" stroke-width="1"/>
+
+    <!-- Row 3 -->
+    <text x="320" y="804" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">PortMed Quận 3</text>
+    <text x="500" y="804" font-family="Inter, Arial, sans-serif" font-size="13" fill="#0F172A">Amlodipin 5mg (PM-RX-002)</text>
+    <text x="854" y="804" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#B45309">8</text>
+    <text x="984" y="804" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">3</text>
+    <text x="1126" y="804" font-family="Inter, Arial, sans-serif" font-size="13" fill="#475569">10</text>
+    <rect x="1244" y="786" width="110" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="1262" y="802" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">Sắp hết</text>
+  </g>
+</svg>
