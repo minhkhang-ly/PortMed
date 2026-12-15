@@ -391,7 +391,7 @@ paths:
         '201': { description: "data gồm reservationIntent, branchId và expiresIn. Khách nộp ảnh qua POST /prescriptions." }
   /chatbot/ask:
     post:
-      summary: Endpoint chatbot hiện có do nhóm AI phụ trách
+      summary: Endpoint chatbot AI (RAG tờ HDSD & Function Calling) hỗ trợ hội thoại nhiều lượt
       security: []
       requestBody:
         required: true
@@ -403,6 +403,19 @@ paths:
               properties:
                 question: { type: string }
                 branchId: { $ref: '#/components/schemas/Id' }
+                history:
+                  type: array
+                  maxItems: 20
+                  description: Danh sách 6–8 tin nhắn gần nhất để AI giữ ngữ cảnh hội thoại nhiều lượt
+                  items:
+                    type: object
+                    required: [role, content]
+                    properties:
+                      role:
+                        type: string
+                        enum: [user, assistant]
+                      content:
+                        type: string
       responses:
         '200': { description: "data gồm answer, sources, branchId và disclaimer" }
 components:
