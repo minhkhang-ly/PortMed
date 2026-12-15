@@ -47,6 +47,20 @@ if not exist "%FRONTEND_DIR%\node_modules" (
     popd
 )
 
+echo [0/2] Kiem tra MySQL (cong 3306)...
+netstat -ano | findstr ":3306 " | findstr "LISTENING" >nul 2>&1
+if errorlevel 1 (
+    if exist "C:\xampp\mysql\bin\mysqld.exe" (
+        echo [MySQL] Chua chay - dang tu dong khoi dong MySQL tu XAMPP...
+        start "" /B "C:\xampp\mysql\bin\mysqld.exe" --defaults-file="C:\xampp\mysql\bin\my.ini" --standalone
+        timeout /t 3 /nobreak >nul
+    ) else (
+        echo [CANH BAO] MySQL chua chay tren cong 3306. Hay bat MySQL truoc khi su dung.
+    )
+) else (
+    echo [MySQL] Dang chay tren cong 3306.
+)
+
 echo [1/2] Dang mo cua so PortMed Backend (http://localhost:5000)...
 start "PortMed Backend (5000)" /D "%BACKEND_DIR%" cmd /k npm run dev
 
