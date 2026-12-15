@@ -20,15 +20,17 @@ Email giảng viên cần chia sẻ quyền: nhtrung0911@gmail.com
    - Chạy thực tế trên Localhost (Frontend: http://localhost:5173 | Backend: http://localhost:5000)
    - Video Demo đầy đủ: 01_Chuong1_GioiThieu/Video_Anh_Demo_SanPham/PortMed_QL03W_Video_Demo_SanPham.mp4
 
-5. Tài khoản đăng nhập hệ thống (ID + Password):
-   - Chế độ chuyển nhanh vai trò Demo (Mock/Demo Mode trên giao diện):
-     + Khách hàng (Customer):   SĐT: 0909000001 | Email: khachhang@portmed.vn
-     + Dược sĩ (Pharmacist):    SĐT: 0909000002 | Email: duocsi@portmed.vn
-     + Quản lý (Manager):       SĐT: 0909000003 | Email: quanly@portmed.vn
-   - Chế độ kết nối MySQL thực tế:
-     + Khách hàng: Tự đăng ký trực tiếp tại trang /login (tab Đăng ký).
-     + Tạo tài khoản Dược sĩ / Quản lý bằng CLI trong backend/:
-       npm run create-staff -- PHARMACIST 0909000002 duocsi@portmed.vn "DS. Tran Thu Ha" 1
-       npm run create-staff -- MANAGER 0909000003 quanly@portmed.vn "QL. Le Hoang Nam" 1
-       (Mật khẩu đặt qua biến môi trường PORTMED_STAFF_PASSWORD, VD: PortMed@2026)
+5. Tài khoản đăng nhập hệ thống (đồng bộ 1 bộ duy nhất từ seed-demo-full.sql):
+   - Mật khẩu chung cho tất cả tài khoản demo: PortMed@123
+   - Khách hàng 1 (Customer):   SĐT: 0901234567 | Email: khachhang@portmed.vn   | Họ tên: Nguyễn Minh Anh
+   - Khách hàng 2 (Customer):   SĐT: 0902345678 | Email: tranvanbinh@portmed.vn | Họ tên: Trần Văn Bình
+   - Dược sĩ (Pharmacist - Q1): SĐT: 0909000001 | Email: duocsi.q1@portmed.vn   | Họ tên: DS. Lê Thu Hà
+   - Quản lý (Manager):         SĐT: 0909000002 | Email: quanly@portmed.vn      | Họ tên: Nguyễn Quốc Bảo
+   - Ghi chú khởi chạy nhanh:
+     + Nạp dữ liệu mẫu MySQL: chạy backend/database/schema.sql và backend/database/seed-demo-full.sql
+       (bản sao lưu tại 05_TaiLieu_KyThuat_Va_MaNguon/Database_ERD_va_Schema/PortMed_Demo_Seed_Data.sql).
+     + Khởi chạy 1 click trên Windows: double-click runportmed.bat (tự bật MySQL XAMPP, Backend 5000, Frontend 5173).
+     + Khách hàng mới cũng có thể tự đăng ký tại trang /login (tab Đăng ký); hoặc tạo thêm nhân sự bằng CLI trong backend/:
+       npm run create-staff -- PHARMACIST 0909000001 duocsi.q1@portmed.vn "DS. Lê Thu Hà" 1
+       npm run create-staff -- MANAGER 0909000002 quanly@portmed.vn "Nguyễn Quốc Bảo" 1
 ============================================================
