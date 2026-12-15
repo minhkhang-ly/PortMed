@@ -23,7 +23,7 @@ async function drainPendingEmails() {
       const [[row]] = await connection.query(
         `SELECT id, recipient, subject, message FROM email_outbox
          WHERE sent_at IS NULL AND next_attempt_at <= UTC_TIMESTAMP()
-         ORDER BY next_attempt_at, id LIMIT 1 FOR UPDATE SKIP LOCKED`
+         ORDER BY next_attempt_at, id LIMIT 1 FOR UPDATE`
       );
       if (!row) return null;
       await connection.execute(
